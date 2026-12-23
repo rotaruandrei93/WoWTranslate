@@ -60,7 +60,8 @@ local function isDoubled(name)
 end
 
 -- What the server makes of a name it does not understand is often a sentence.
-local SENTENCE = { "^I ", "^I'", "^It's ", "^It is ", "^You ", "^You're ", "^He's ", "^She's ", "^There ", "^We ", "^They " }
+local SENTENCE = { "^I ", "^I'", "^It's ", "^It is ", "^You ", "^You're ", "^He's ", "^She's ", "^There ", "^We ", "^They ",
+    "^We're ", "^We'll ", "^They're ", "^But ", "^And ", "^Oh, " }
 
 -- Name to show for the server's answer (nil: it had none). Second result: true
 -- when it is the pronunciation.

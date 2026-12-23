@@ -2,6 +2,12 @@
 
 New versions are released from here: see `.github/workflows/release.yml`.
 
+## 3.5.1
+- **Over 100 player names corrected** ("Suneo Who Beats Up Gian", not "Fat Tiger's little man"). Names decorated with 丿, 乄 or 乂 are recognized, and more answers that are sentences instead of names are replaced by the pronunciation.
+- **Quest messages**: "Quest accepted: Metzen the Reindeer", "Quest progress: Gingerbread Cookie: 4/5", and the Winter Veil quests by their real names.
+- **Price lists**: 10暗炕 is "+10 Shadow Resist" (it was "10 shape"), 2格挡 is "+2% block", +1急速 no longer has two plus signs.
+- Onyxia adverts: 包不过4 is "max 4 SR on the bag", 来奶=2 is "LF Healer (need 2)".
+
 ## 3.5
 - **You can write to Russian and Korean players.** About 200 everyday lines, group adverts and buying and selling lines are ready-made in both languages, and the rest goes to the server in plain English. Before, Korean "hi" came out as "fat bear".
 - **Long messages piece by piece.** The parts of a line the addon knows are translated by the addon, and only the unknown part between them goes to the server.

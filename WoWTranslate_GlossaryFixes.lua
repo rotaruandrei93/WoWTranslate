@@ -77,7 +77,17 @@ local fixes = {
     ["1%加速"] = "+1% haste",
     ["1%吸血"] = "+1% Vampirism",
     ["2%格挡"] = "+2% block",
-    ["1格挡"] = "+1% block",
+    ["1格挡"] = "+1% block", ["2格挡"] = "+2% block", ["+1格挡"] = "+1% block", ["+2格挡"] = "+2% block",
+    ["+1急速"] = "+1% haste",
+    ["暗炕"] = "Shadow Resist", ["冰炕"] = "Frost Resist", ["奥炕"] = "Arcane Resist", ["自然炕"] = "Nature Resist",
+    -- quest messages other players' addons send, and the Winter Veil quests
+    ["任务进度"] = "Quest progress", ["接受任务:"] = "Quest accepted:", ["接受任务："] = "Quest accepted:",
+    ["姜饼"] = "Gingerbread Cookie", ["冬天爷爷来了！"] = "Greatfather Winter is Here!", ["冬天爷爷"] = "Greatfather Winter",
+    ["被偷走的冬幕节礼物"] = "Stolen Winter Veil Treats", ["冬幕节的礼物"] = "Winter's Presents", ["驯鹿梅森"] = "Metzen the Reindeer",
+    -- Onyxia adverts: how many may reserve the bag
+    ["包不过4"] = "max 4 SR on the bag", ["包不过3"] = "max 3 SR on the bag", ["包不过5"] = "max 5 SR on the bag", ["包满"] = "bag SR full",
+    ["来的报天赋"] = "whisper your spec to join", ["来奶"] = "LF Healer",
+    ["艾米丽"] = "Emily", ["附魔珠宝店"] = "enchanting & jewelcrafting shop",
     ["+2威胁"] = "+2% threat",
     ["威胁"] = "threat",
     ["三属性"] = "+3 All Stats",
@@ -205,6 +215,11 @@ for cn, en in pairs({
     ["天赋怎么点"] = "how should I spend talents", ["单刷最厉害"] = "is best for soloing", ["哪个职业"] = "which class", ["什么宠物好"] = "what pet is good", ["能不能当坦克"] = "can they tank?", ["伤害怎么样"] = "how is the damage?",
     ["萨满增强"] = "Enhancement Shaman", ["在哪里弄"] = "where do I get it?", ["死了还能玩吗"] = "can you still play after you die?", ["不要吵架"] = "stop arguing", ["排队要多久"] = "how long is the queue?", ["有人打战场吗"] = "anyone for battlegrounds?",
 }) do fixes[cn] = en end
+
+-- "<quest>完成。": only behind a quest name, 完成 is an ordinary word elsewhere
+for _, quest in ipairs({ "冬天爷爷来了！", "被偷走的冬幕节礼物", "冬幕节的礼物", "驯鹿梅森", "冬幕节" }) do
+    fixes[quest .. "完成。"] = "Quest completed: " .. (fixes[quest] or "The Feast of Winter Veil")
+end
 
 -- "我是战士", "求战士": a class behind these words
 for cn, en in pairs({

@@ -415,6 +415,10 @@ local ENCHANT_STATS = {
     { "火炕", "Fire Resist" },
     { "冰抗", "Frost Resist" },
     { "暗抗", "Shadow Resist" },
+    { "冰炕", "Frost Resist" },          -- 炕: common typo of 抗
+    { "暗炕", "Shadow Resist" },
+    { "奥炕", "Arcane Resist" },
+    { "自然炕", "Nature Resist" },
     { "奥抗", "Arcane Resist" },
     { "自然抗", "Nature Resist" },
     { "火伤", "Fire Damage" },
@@ -4623,10 +4627,10 @@ InitializeSettings = function()
 
     -- The cache of 2.3 stored finished lines, now links are kept as placeholders.
     -- Everything without a link is still good.
-    -- Version 10: chat lines in Chinese are looked up again, because the word
+    -- Version 12: chat lines in Chinese are looked up again, because the word
     -- lists were corrected; so are names that are now in the shared dictionary.
     -- Raise the number whenever the lists change much.
-    local LISTS_VERSION = 10
+    local LISTS_VERSION = 12
     local saved = tonumber(db.cacheVersion) or 0
     if saved >= 3 and saved < LISTS_VERSION and (db.incomingToLang or "en") == "en" then
         local old = {}
