@@ -17,7 +17,9 @@ local pendingLineIndex = nil
 local chatTooltipShown = false
 
 local function NT_Enabled()
+    -- "Sender names (chat/tooltip)" already adds a translated name to tooltips
     return WoWTranslateDB and WoWTranslateDB.enabled and WoWTranslateDB.nameTooltips
+        and not WoWTranslateDB.translatePlayerNames
 end
 
 -- Chinese detection: same UTF-8 lead-byte heuristic as the chat pipeline
@@ -69,7 +71,9 @@ local function NT_ShowTranslation(name)
     if not NT_Enabled() or not name or not NT_HasCJK(name) then return end
     if NT_AlreadyTagged() then return end
 
-    local cached = WoWTranslate_CacheGet and WoWTranslate_CacheGet(name)
+    -- same key as the name translation in WoWTranslate.lua, so both share one cache
+    local cacheKey = "\1wt_name:" .. name
+    local cached = WoWTranslate_CacheGet and WoWTranslate_CacheGet(cacheKey)
     if cached then
         GameTooltip:AddLine(NT_MARK .. cached, NT_R, NT_G, NT_B)
         GameTooltip:Show()
@@ -86,9 +90,9 @@ local function NT_ShowTranslation(name)
     GameTooltip:Show()
 
     local serial = tooltipSerial
-    WoWTranslate_API.Translate(name, function(result, err)
+    WoWTranslate_API.Translate(WoWTranslate_CleanName(name), function(result, err)
         if not result then return end
-        WoWTranslate_CacheSave(name, result)
+        WoWTranslate_CacheSave(cacheKey, result)
         if serial == tooltipSerial and GameTooltip:IsVisible() then
             NT_AddOrUpdateLine(NT_MARK .. result)
         end
