@@ -18,7 +18,8 @@ end
 -- amounts
 num("两千五", "2500") num("一百二", "120") num("一千零五十金", "1050g") num("一百五十金", "150g")
 num("2万金", "20000g") num("三百万", "3000000") num("四百一组", "400一组") num("两千一个", "2000一个")
-num("收奥金锭20金一个", "收奥金锭 20g 一个") num("20金锭") num("20金团") num("14G收奥术水晶CD") num("第一百次") num("千万别拉") num("万一")
+num("收奥金锭20金一个", "收奥金锭 20g each") num("5金一组", "5g per stack") num("出30组符文布", "WTS 30 stacks 符文布")
+num("我四十二级", "I'm level 42") num("1-60级", "level 1-60") num("差奶和T", "need healer, tank") num("缺奶") num("升级") num("出去") num("出了什么事") num("20金锭") num("20金团") num("14G收奥术水晶CD") num("第一百次") num("千万别拉") num("万一")
 -- group places
 num("缺一个坦", "need 1 tank") num("缺一个坦两个奶", "need 1 tank, 2 healers") num("缺1坦2奶3输出", "need 1 tank, 2 healers, 3 DPS")
 num("来个奶", "LF 1 healer") num("还缺1T1N", "need 1 tank, 1 healer") num("喝一杯奶茶") num("差3个人") num("来一起") num("差不多") num("T1套装")

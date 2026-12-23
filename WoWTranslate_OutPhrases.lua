@@ -178,74 +178,143 @@ local PATTERNS = {
 
 local MONEY = { g = "金", gold = "金", silver = "银" }
 
-local function slotText(slot, kind)
+-- the/a/some in front of a slot say nothing in Chinese, Russian or Korean
+local function slotText(slot, kind, l)
+    local term = l and l.terms[slot]
     slot = string.gsub(slot, "^the ", "")
     slot = string.gsub(slot, "^an? ", "")
     slot = string.gsub(slot, "^some ", "")
-    local _, _, amount, unit = string.find(slot, "^(%d[%d%.]*)%s?(%a+)$")
-    if amount and MONEY[unit] then return amount .. MONEY[unit] end
+    local money = l and l.money or MONEY
+    local _, _, amount, unit = string.find(slot, "^(%d[%d%.\2]*)%s?(%a+)$")
+    if amount and money[unit] then return amount .. money[unit] end
     if kind == "price" then return nil end
     if string.find(slot, "^%d+$") then return slot end
-    local _, _, link = string.find(slot, "^\1(%d+)\1$")
-    if link then return " http://ph.wt/" .. link .. " " end
-    local term = WoWTranslate_CheckOutGlossaryExact and (WoWTranslate_CheckOutGlossaryExact(slot)
-        or string.find(slot, "s$") and WoWTranslate_CheckOutGlossaryExact(string.sub(slot, 1, -2)))
-    return term or nil
+    local _, _, link, each = string.find(slot, "^\1(%d+)\1(.*)$")
+    if link and each == "" then return " http://ph.wt/" .. link .. " " end
+    if l then return term or l.terms[slot] or l.terms[(string.gsub(slot, "s$", ""))] end
+    return WoWTranslate_CheckOutGlossaryExact and (WoWTranslate_CheckOutGlossaryExact(slot)
+        or string.find(slot, "s$") and WoWTranslate_CheckOutGlossaryExact(string.sub(slot, 1, -2))) or nil
 end
 
-local function fromPattern(clause)
-    for i = 1, table.getn(PATTERNS) do
-        local p = PATTERNS[i]
+-- second result: the sentence is a question by itself
+local function fromPattern(clause, l)
+    local patterns = l and l.patterns or PATTERNS
+    for i = 1, table.getn(patterns) do
+        local p = patterns[i]
         local _, _, slot = string.find(clause, p[1])
         if slot then
-            local cn = slotText(slot, p[3])
-            if cn then
-                local s, e = string.find(p[2], "%1", 1, true)
-                return string.sub(p[2], 1, s - 1) .. cn .. string.sub(p[2], e + 1)
-            end
+            local own = slotText(slot, p[3], l)
+            local s, e = string.find(p[2], "%1", 1, true)
+            if own and s then return string.sub(p[2], 1, s - 1) .. own .. string.sub(p[2], e + 1), p[4] end
         end
     end
     return nil
 end
 
-local function lookup(clause, question)
+-- One clause in the other language, or nil. l: a table of
+-- WoWTranslate_OutPhrases_Langs.lua, nil for Chinese.
+local function lookup(clause, question, l)
+    local phrases, mark = l and l.phrases or P, l and l.mark or "？"
     local plain = normalize(clause)
     local full = normalize(expandWords(clause))
-    if question and P[plain .. "?"] then return P[plain .. "?"] .. "？" end
-    local hit = P[plain] or P[full]
-    if not hit then hit = fromPattern(plain) or fromPattern(full) end
-    if hit then return hit .. (question and "？" or "") end
-    if question then return nil end
+    if question and phrases[plain .. "?"] then return phrases[plain .. "?"] .. mark end
+    local hit, asks = phrases[plain] or phrases[full], false
+    if not hit then hit, asks = fromPattern(plain, l) end
+    if not hit then hit, asks = fromPattern(full, l) end
+    if not hit and l then hit = l.advert(plain, l) or l.advert(full, l) or l.terms[plain] end
+    if hit then return hit .. ((question or asks) and mark or "") end
+    if question or l then return nil end
     return WoWTranslate_CheckOutGlossaryExact and WoWTranslate_CheckOutGlossaryExact(plain) or nil
 end
 
--- The whole message in Chinese when every clause of it is known, else nil.
-function WoWTranslate_OutPhrase(text)
-    if not text or string.find(text, "[\128-\255]") then return nil end
+local GREETING = { hi = true, hello = true, hey = true, ok = true, lol = true }
+local NOT_BEHIND = { all = true, everyone = true, guys = true, there = true, everybody = true }
+
+-- The message cut at its punctuation: { source, translation or nil }.
+local function clauses(text, l)
     text = string.gsub(text, "http://ph%.wt/(%d+)", "\1%1\1")       -- item links
-    if string.find(text, "http://", 1, true) then return nil end
-    local whole = not string.find(text, "?", 1, true) and lookup(text, false)
-    if whole then return whole end
-    local out, pos, len = {}, 1, string.len(text)
+    if string.find(text, "http://", 1, true) or string.find(text, "[\128-\255]") then return nil end
+    -- "hi can i join" is "hi, can i join"
+    local _, _, first, second = string.find(text, "^%s*(%a+)%s+(%a+)")
+    if first and GREETING[string.lower(first)] and not NOT_BEHIND[string.lower(second)] then
+        text = string.gsub(text, "^%s*(%a+)%s+", "%1, ")
+    end
+    text = string.gsub(text, "(%d)%.(%d)", "%1\2%2")                -- "1.5g" is one number
+    local list, pos, len = {}, 1, string.len(text)
     while pos <= len do
         local s, e = string.find(text, "[,;%.!%?]+", pos)
         local clause = string.sub(text, pos, (s or len + 1) - 1)
         local marks = s and string.sub(text, s, e) or ""
         if string.find(clause, "%S") then
-            local hit = lookup(clause, string.find(marks, "?", 1, true) ~= nil)
-            if not hit then return nil end
-            if string.find(marks, "!", 1, true) and not string.find(hit, "？", 1, true) then hit = hit .. "！" end
-            table.insert(out, hit)
+            local hit = lookup(clause, string.find(marks, "?", 1, true) ~= nil, l)
+            if hit then
+                hit = string.gsub(hit, "\2", ".")
+                local mark, bang = l and l.mark or "？", l and l.bang or "！"
+                if string.find(marks, "!", 1, true) and not string.find(hit, mark, 1, true) then hit = hit .. bang end
+            end
+            local source = string.gsub(clause .. marks, "\1(%d+)\1", "http://ph.wt/%1")
+            source = string.gsub(source, "\2", ".")
+            table.insert(list, { source, hit })
         end
         pos = (e or len) + 1
     end
-    if table.getn(out) == 0 then return nil end
-    local text2 = out[1]
-    for i = 2, table.getn(out) do
-        local endsClause = string.find(out[i - 1], "？$") or string.find(out[i - 1], "！$")
-        text2 = text2 .. (endsClause and "" or "，") .. out[i]
+    return list
+end
+
+-- Two parts of a message put together, with a comma unless one ends a sentence.
+function WoWTranslate_OutJoin(a, b, lang)
+    if not a or a == "" then return b end
+    if not b or b == "" then return a end
+    a = string.gsub(a, "%s+$", "")
+    b = string.gsub(b, "^%s+", "")
+    local ends = string.find(a, "[!%?,]$") or string.find(a, "？$") or string.find(a, "！$") or string.find(a, "，$")
+    if not ends then
+        if string.sub(a, -3) == "。" then a = string.sub(a, 1, -4) end
+        a = string.gsub(a, "%.+$", "")
     end
-    return text2
+    if lang == "zh" then return a .. (ends and "" or "，") .. b end
+    return a .. (ends and " " or ", ") .. b
+end
+
+-- The whole message translated when every clause of it is known, else nil.
+function WoWTranslate_OutPhrase(text, lang)
+    lang = lang or "zh"
+    local l = lang ~= "zh" and WoWTranslate_OutLanguage(lang) or nil
+    if not text or (lang ~= "zh" and not l) then return nil end
+    local list = clauses(text, l)
+    if not list or table.getn(list) == 0 then return nil end
+    local out = nil
+    for i = 1, table.getn(list) do
+        if not list[i][2] then return nil end
+        out = WoWTranslate_OutJoin(out, list[i][2], lang)
+    end
+    return out
+end
+
+-- For a message that is only partly known: the known start and end in the other
+-- language and the English in between, which is all the server gets to see.
+function WoWTranslate_OutSplit(text, lang)
+    local l = lang ~= "zh" and WoWTranslate_OutLanguage(lang) or nil
+    if lang ~= "zh" and not l then return nil, text, nil end
+    local list = clauses(text, l)
+    local n = list and table.getn(list) or 0
+    if n < 2 then return nil, text, nil end
+    local first, last = 1, n
+    local head, tail = nil, nil
+    while first <= n and list[first][2] do
+        head = WoWTranslate_OutJoin(head, list[first][2], lang)
+        first = first + 1
+    end
+    while last > first and list[last][2] do
+        tail = tail and WoWTranslate_OutJoin(list[last][2], tail, lang) or list[last][2]
+        last = last - 1
+    end
+    if first > n or (not head and not tail) then return nil, text, nil end
+    local middle = ""
+    for i = first, last do middle = middle .. list[i][1] end
+    middle = string.gsub(middle, "^%s+", "")
+    if tail then middle = string.gsub(middle, "[,;]+$", "") end
+    return head, middle, tail
 end
 
 -- Small words between glossary terms of an advert: "LF tank and healer for MC".

@@ -2884,7 +2884,10 @@ local function ResolveIncomingSyncInternal(rawText, saveGlossaryQuiet, overrideT
         if exact then return glossaryAnswer(exact) end
         local prep = WoWTranslate_GlossaryPrepare(plainText)
         if prep and prep.done then return glossaryAnswer(prep.text) end
-        ctx.textToTranslate = prep and prep.tokenText or plainText
+        local middle
+        ctx.head, middle, ctx.tail = WoWTranslate_GlossaryClauses(plainText)
+        if ctx.head or ctx.tail then prep = WoWTranslate_GlossaryPrepare(middle) end
+        ctx.textToTranslate = prep and prep.tokenText or middle
         ctx.glossary = prep
     elseif lang == "en" and targetLang == "zh" then
         local exact = WoWTranslate_CheckOutGlossaryExact(plainText)
@@ -2963,6 +2966,7 @@ local function TranslateContext(ctx, callback, priority, scopeId)
         if answered then return end
         answered = true
         if text and text ~= "" then
+            if ctx.head or ctx.tail then text = WoWTranslate_GlossaryAround(ctx.head, text, ctx.tail) end
             WoWTranslate_CacheSave(ctx.cacheKey, text)
             callback(ReconstructMessage(ctx.segments, text), nil)
         else
@@ -2981,7 +2985,9 @@ local function TranslateContext(ctx, callback, priority, scopeId)
             end
         end
         if ctx.glossary then
-            local resolved = WoWTranslate_GlossaryResolve(translation, ctx.glossary.terms)
+            translation = WoWTranslate_GlossaryDropAt(translation, ctx.textToTranslate)
+            local resolved = not WoWTranslate_GlossaryDropped(translation, ctx.glossary)
+                and WoWTranslate_GlossaryResolve(translation, ctx.glossary.terms)
             if not resolved then
                 DebugLog("Glossary token lost - translating piece by piece")
                 TranslatePieces(ctx, priority, scopeId, finish)
@@ -3657,9 +3663,26 @@ function Outgoing.TranslateText(plain, callback)
     local to = WoWTranslateDB.outgoingToLang or "zh"
     local text, terms = plain, nil
 
-    if from == "en" and to == "zh" then
-        local exact = WoWTranslate_OutPhrase(plain) or WoWTranslate_CheckOutGlossaryExact(plain)
+    if from == "en" and (to == "zh" or WoWTranslate_OutLanguage(to)) then
+        local exact = WoWTranslate_OutPhrase(plain, to) or (to == "zh" and WoWTranslate_CheckOutGlossaryExact(plain))
         if exact then callback(exact) return end
+        -- only the part between the known clauses goes to the server
+        local head, middle, tail = WoWTranslate_OutSplit(plain, to)
+        if head or tail then
+            local whole = callback
+            plain, text = middle, middle
+            callback = function(translation, err)
+                if translation then
+                    translation = WoWTranslate_OutJoin(WoWTranslate_OutJoin(head, translation, to), tail, to)
+                end
+                whole(translation, err)
+            end
+        end
+    end
+    if from == "en" and WoWTranslate_OutLanguage(to) then
+        plain = WoWTranslate_OutPlainEnglish(WoWTranslate_ExpandShortForms(plain))
+        text = plain
+    elseif from == "en" and to == "zh" then
         plain = WoWTranslate_ExpandShortForms(PreprocessOutgoing(plain))
         text = plain
         local direct, protected, t = WoWTranslate_CheckOutGlossaryPartial(plain)
@@ -4600,10 +4623,10 @@ InitializeSettings = function()
 
     -- The cache of 2.3 stored finished lines, now links are kept as placeholders.
     -- Everything without a link is still good.
-    -- Version 9: chat lines in Chinese are looked up again, because the word
+    -- Version 10: chat lines in Chinese are looked up again, because the word
     -- lists were corrected; so are names that are now in the shared dictionary.
     -- Raise the number whenever the lists change much.
-    local LISTS_VERSION = 9
+    local LISTS_VERSION = 10
     local saved = tonumber(db.cacheVersion) or 0
     if saved >= 3 and saved < LISTS_VERSION and (db.incomingToLang or "en") == "en" then
         local old = {}

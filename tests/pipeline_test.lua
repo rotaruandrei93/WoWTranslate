@@ -395,11 +395,11 @@ WoWTranslateDB.outgoingEnabled = false
 check("outgoing off", say("hello my friend"), "hello my friend")
 wt("outgoing on")
 responder = function(t) return (string.gsub(t, "my friend", "朋友")) end
-check("outgoing: prefix", say("hello my friend"), "[由WoWTranslate翻译] hello 朋友")
+check("outgoing: prefix", say("hello my friend"), "[由WoWTranslate翻译] 你好，朋友")
 wt("prefix off")
-check("outgoing: no prefix", say("hello my friend"), "hello 朋友")
+check("outgoing: no prefix", say("hello my friend"), "你好，朋友")
 reset()
-event_("CHAT_MSG_WHISPER_INFORM", "Bob", "hello 朋友") tick(1)
+event_("CHAT_MSG_WHISPER_INFORM", "Bob", "你好，朋友") tick(1)
 check("own echo shows what was typed", shown[1], WT .. "To |Hplayer:Bob|h[Bob]|h: hello my friend")
 check("own echo: no request", table.getn(requests), 0)
 responder = function(t) return t end
@@ -420,7 +420,7 @@ check("outgoing: addon line", say("PWB:10610:data"), "PWB:10610:data")
 check("outgoing: party off by default", say("hello my friend", "PARTY"), "hello my friend")
 WoWTranslate_SetCustomChannel("World", nil, true)
 responder = function() return "你好" end
-check("outgoing: channel rule", say("hello my friend", "CHANNEL", 5), "你好")
+check("outgoing: channel rule", say("hello my friend", "CHANNEL", 5), "你好，你好")
 check("outgoing: other channel off", say("hello my friend", "CHANNEL", 1), "hello my friend")
 
 -- ---------------------------------------------------------------- companion addons
@@ -559,7 +559,7 @@ do
     outgoing("still lfm?", "还缺人吗？")
     outgoing("LF tank and healer for Molten Core", "缺坦克和奶妈 熔火之心")
     outgoing("lf1m healer then go", "缺1奶妈，走")
-    outgoing("WTB black lotus, pst", "收黑莲花, 私聊")
+    outgoing("WTB black lotus, pst", "收黑莲花，私聊我")
     -- patterns and prices ("50g" became "fifty thousand" on the server)
     outgoing("I will pay 50g", "我出50金")
     outgoing("I am a resto druid", "我是奶德")
@@ -587,6 +587,63 @@ do
     WoWTranslateDB.outgoingPrefixEnabled = savedPrefix
     responder = CJK
 end
+-- only the unknown clause of a line goes to the server
+do
+    local savedPrefix = WoWTranslateDB.outgoingPrefixEnabled
+    WoWTranslateDB.outgoingPrefixEnabled = false
+    local asked, answer = {}, nil
+    responder = function(t) table.insert(asked, t) return answer end
+    local function outgoing(lang, en)
+        local got
+        asked = {}
+        WoWTranslateDB.outgoingToLang = lang
+        WoWTranslate_API.ResetBackoff()
+        WoWTranslate_PrepareOutgoing(en, function(t) got = t end)
+        tick(2)
+        return got
+    end
+    answer = "我的鞋子丢了。"
+    check("out split", outgoing("zh", "sorry, my shoes got lost, back in 10 min"), "不好意思，我的鞋子丢了，10分钟后回来")
+    check("out split: what is asked", asked[1], "my shoes got lost")
+    check("out split: one request", table.getn(asked), 1)
+    check("decimal price", outgoing("zh", "I will pay 1.5g"), "我出1.5金")
+    -- Russian and Korean
+    check("ru phrase", outgoing("ru", "hi can I join your guild? I am a resto druid"), "привет, можно к вам в гильдию? я рестор друид")
+    check("ru advert", outgoing("ru", "lf1m healer for molten core"), "ещё 1, ищем: хил (Огненные Недра)")
+    check("ru selling is not buying", outgoing("ru", "WTS arcanite bar 20g each"), "продам: слиток арканита 20г/шт")
+    check("ru unknown item", outgoing("ru", "WTB foo blade"), "куплю: foo blade")
+    check("ko phrase", outgoing("ko", "oom, wait for mana"), "마나 없어요, 마나 채울게요")
+    check("ko advert", outgoing("ko", "need 2 dps"), "2 딜러 구합니다")
+    check("no request for known lines", table.getn(asked), 0)
+    outgoing("ru", "my shoes cost 5g lol friend")
+    check("chat English written out", asked[1], "my shoes cost 5 gold lol friend")
+    outgoing("de", "hello my friend")
+    check("other languages unchanged", asked[1], "hello my friend")
+    WoWTranslateDB.outgoingToLang = "zh"
+    WoWTranslateDB.outgoingPrefixEnabled = savedPrefix
+
+    local function incoming(zh)
+        local got
+        asked = {}
+        WoWTranslate_API.ResetBackoff()
+        WoWTranslate_ResolveOrQueue(zh, function(t) got = t end, "HIGH")
+        tick(2)
+        return got
+    end
+    answer = "I bought it at http://gl.wt/1 ."
+    check("stray at", incoming("昨天买的戒指"), "I bought it ring.")
+    check("at stays with a place", string.find(incoming("我在奥格瑞玛的外面"), "it at Orgrimmar", 1, true) ~= nil, true)
+    answer = "The cat is asleep."
+    check("in split", incoming("谢谢，小猫睡着了，密我"), "Thanks, The cat is asleep, whisper me")
+    check("in split: what is asked", asked[1], "小猫睡着了")
+    incoming("我们缺人的时候小猫睡着了")
+    check("everyday words stay Chinese", asked[1], "我们缺人的时候小猫睡着了")
+    incoming("小猫才三十五级呢真的")
+    check("English inside is protected", string.find(tostring(asked[1]), "level", 1, true), nil)
+    responder = CJK
+end
+known("别抢矿，我先看到的", "don't steal the ore, I saw it first")
+known("我被控了，快驱散", "I'm crowd-controlled, dispel quickly")
 known("缺一个坦两个奶", "need 1 tank, 2 healers")
 known("今晚八点半", "tonight 8:30 pm")
 check("old provider settings removed", tostring(WoWTranslateDB.provider) .. tostring(WoWTranslateDB.googleApiKey), "nilnil")

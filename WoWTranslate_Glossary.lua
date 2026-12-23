@@ -232,6 +232,7 @@ end
 -- A lone "收" opening a clause means WTB ("收奥金锭"). Single-character
 -- entries are skipped inside longer text, so it is handled here.
 local SHOU = "收"
+local CHU = "出"
 local PREV_PUNCT = { "，", "。", "！", "？", "、", "；", "：" }
 local NEXT_BAD = {}
 for _, c in ipairs(utf8chars("到了入藏费益据购钱人")) do NEXT_BAD[c] = true end
@@ -271,6 +272,13 @@ local function edgeOfWord(text, first, last, claimed)
     end
     return false
 end
+
+-- Everyday words the translator knows by itself. As a fixed term they tear a
+-- sentence apart ("called you at Need more"), so they only count when the
+-- clause needs no translator. Checked with LibreTranslate's model.
+local WEAK = {}
+for w in string.gfind("死了 杀了 等我 缺人 满了 过了 打过 过来 给你 带我 先杀 等一下 开始 什么时候 几点 多少级 价格 便宜 贵了 卖了 出售 欢迎 帮忙 "
+    .. "拍卖 打不过 不打了 谢谢 厉害 自带 还缺 还差 任务 新手 招人 给钱 排队 刷新 举报 金币 有没有人 骑士 这把 怎么办 自备 这么卡", "%S+") do WEAK[w] = true end
 
 -- Returns an array of { kind = "raw"|"term", text = ... } (for a term, text is
 -- the English meaning).
@@ -340,7 +348,7 @@ function WoWTranslate_GlossarySplit(text)
     for _, h in ipairs(hits) do
         if free(h.s, h.e) then
             claim(h.s, h.e)
-            table.insert(found, { h.s, h.e, h.english })
+            table.insert(found, { h.s, h.e, h.english, WEAK[h.key] and h.key })
         end
     end
 
@@ -352,6 +360,18 @@ function WoWTranslate_GlossarySplit(text)
         if shouIsWtb(text, s, claimed) then
             claim(s, s + 2)
             table.insert(found, { s, s + 2, "WTB" })
+        end
+        from = s + 1
+    end
+
+    -- 出 opening a clause, right in front of a known thing: WTS
+    from = 1
+    while true do
+        local s = string.find(text, CHU, from, true)
+        if not s then break end
+        if claimed[s + 3] and shouIsWtb(text, s, claimed) then
+            claim(s, s + 2)
+            table.insert(found, { s, s + 2, "WTS" })
         end
         from = s + 1
     end
@@ -374,7 +394,7 @@ function WoWTranslate_GlossarySplit(text)
     local p = 1
     for _, hit in ipairs(found) do
         if hit[1] > p then addRaw(out, string.sub(text, p, hit[1] - 1), p > 1) end
-        table.insert(out, { kind = "term", text = hit[3] })
+        table.insert(out, { kind = "term", text = hit[3], weak = hit[4] })
         p = hit[2] + 1
     end
     if p <= len then addRaw(out, string.sub(text, p), false) end
@@ -464,8 +484,43 @@ end
 --   tokenText the sentence with every term replaced by a token (to translate)
 --   terms     the English terms, in token order
 --   segs      the split pieces (for the piece-by-piece fallback)
+-- English inside a Chinese sentence ("我才 level 35 ") becomes a term too: read
+-- as part of the sentence it throws the translator off ("Love 35").
+local function protectEnglish(segs)
+    local out = {}
+    for _, seg in ipairs(segs) do
+        if seg.kind ~= "raw" or not hasRealText(seg.text) or not string.find(seg.text, "%a") then
+            table.insert(out, seg)
+        else
+            local text, pos = seg.text, 1
+            while true do
+                local s, e = string.find(text, "[%w%+][%w%.:'/%+%% ]*", pos)
+                while s and not string.find(string.sub(text, s, e), "%a") do
+                    s, e = string.find(text, "[%w%+][%w%.:'/%+%% ]*", e + 1)
+                end
+                if not s then break end
+                -- a link ("http://ph.wt/1") has a token of its own already
+                local link = string.find(text, "http://", s, true)
+                if link and link <= e then
+                    local _, last = string.find(text, "^http://%S+", link)
+                    if link > s and string.find(string.sub(text, s, link - 1), "%a") then e = link - 1 else s, e = nil, last end
+                end
+                if s then
+                    if s > pos then table.insert(out, { kind = "raw", text = string.sub(text, pos, s - 1) }) end
+                    table.insert(out, { kind = "term", text = trim(string.sub(text, s, e)) })
+                else
+                    table.insert(out, { kind = "raw", text = string.sub(text, pos, e) })
+                end
+                pos = e + 1
+            end
+            if pos <= string.len(text) then table.insert(out, { kind = "raw", text = string.sub(text, pos) }) end
+        end
+    end
+    return out
+end
+
 function WoWTranslate_GlossaryPrepare(text)
-    local segs = WoWTranslate_GlossarySplit(text)
+    local segs = protectEnglish(WoWTranslate_GlossarySplit(text))
     local anyTerm = false
     for _, seg in ipairs(segs) do
         if seg.kind == "term" then anyTerm = true end
@@ -485,6 +540,18 @@ function WoWTranslate_GlossaryPrepare(text)
         return { done = true, text = WoWTranslate_GlossaryTidy(WoWTranslate_GlossaryJoin(pieces)), segs = segs }
     end
 
+    -- everyday words go back into the sentence as they were written
+    local kept, strong = {}, false
+    for _, seg in ipairs(segs) do
+        local last = kept[table.getn(kept)]
+        local source = seg.weak or (seg.kind == "raw" and seg.text)
+        if source and last and last.kind == "raw" then last.text = last.text .. source
+        elseif source then table.insert(kept, { kind = "raw", text = source })
+        else table.insert(kept, seg) strong = true end
+    end
+    if not strong then return nil end
+    segs = kept
+
     local terms = {}
     local parts = {}
     for _, seg in ipairs(segs) do
@@ -496,6 +563,96 @@ function WoWTranslate_GlossaryPrepare(text)
         end
     end
     return { done = false, tokenText = table.concat(parts), terms = terms, segs = segs }
+end
+
+-- Punctuation that ends a clause, and how it is written in English.
+local CLAUSE_END = { ["，"] = ",", ["。"] = ".", ["！"] = "!", ["？"] = "?", ["；"] = ";", [","] = ",", ["!"] = "!", ["?"] = "?", [";"] = ";" }
+
+local function clauseEnglish(text)
+    if WoWTranslateGlossary and WoWTranslateGlossary[trim(text)] then return WoWTranslateGlossary[trim(text)] end
+    local prep = WoWTranslate_GlossaryPrepare(text)
+    if prep then return prep.done and prep.text or nil end
+    return not hasRealText(text) and trim(text) or nil
+end
+
+-- A line that is only partly known: the known clauses at its start and end in
+-- English, and the Chinese in between. The server then reads a shorter text with
+-- fewer tokens in it. Returns head or nil, middle, tail or nil.
+function WoWTranslate_GlossaryClauses(text)
+    local list, piece = {}, {}
+    local function close(mark)
+        local clause = table.concat(piece)
+        piece = {}
+        local last = list[table.getn(list)]
+        if string.find(clause, "%S") then
+            table.insert(list, { clause, mark, clauseEnglish(clause) })
+        elseif last then
+            if last[2] == "" then last[2] = mark end        -- "？？"
+        end
+    end
+    for _, c in ipairs(utf8chars(text)) do
+        if CLAUSE_END[c] then close(c) else table.insert(piece, c) end
+    end
+    close("")
+    local n = table.getn(list)
+    if n < 2 then return nil, text, nil end
+    local function english(item)
+        local mark = CLAUSE_END[item[2]] or ""
+        if string.find(item[3], "[%?!]$") then mark = "" end
+        return item[3] .. mark
+    end
+    local first, last, head, tail = 1, n, nil, nil
+    while first <= n and list[first][3] do
+        head = (head and head .. " " or "") .. english(list[first])
+        first = first + 1
+    end
+    while last > first and list[last][3] do
+        tail = english(list[last]) .. (tail and " " .. tail or "")
+        last = last - 1
+    end
+    if first > n or (not head and not tail) then return nil, text, nil end
+    local middle = ""
+    for i = first, last do middle = middle .. list[i][1] .. (i < last and list[i][2] or "") end
+    -- the mark between the middle and the tail: a question stays one
+    if CLAUSE_END[list[last][2]] == "?" then middle = middle .. "？" end
+    return head, middle, tail
+end
+
+-- Puts the English of WoWTranslate_GlossaryClauses around the server's answer.
+function WoWTranslate_GlossaryAround(head, middle, tail)
+    middle = trim(middle)
+    if tail then
+        middle = string.gsub(middle, "[%.,;]+$", "")
+        if not string.find(middle, "[%?!]$") then middle = middle .. "," end
+        middle = middle .. " " .. tail
+    end
+    if head then
+        if not string.find(head, "[%?!%.,;]$") then head = head .. "," end
+        middle = head .. " " .. middle
+    end
+    return (string.gsub(middle, "[,;]$", ""))
+end
+
+-- The model reads a token as an address and writes "at" in front of it ("I
+-- bought at <ring>"). Dropped unless the Chinese has a word of place.
+local PLACE = { "在", "去", "到", "从", "里", "来自", "回" }
+function WoWTranslate_GlossaryDropAt(translation, asked)
+    for _, w in ipairs(PLACE) do
+        if string.find(asked, w, 1, true) then return translation end
+    end
+    translation = string.gsub(translation, "^[Aa]t%s+(http://gl)", "%1")
+    return (string.gsub(translation, "(%s)at%s+(http://gl)", "%1%2"))
+end
+
+-- True when the server gave back the tokens and nothing else for a text that
+-- says more ("别抢矿" came back as "< http://gl.wt/1 >").
+function WoWTranslate_GlossaryDropped(translation, prep)
+    local rest = string.gsub(translation, TOKEN, "")
+    if string.find(rest, "[%w\128-\255]") then return false end
+    for _, seg in ipairs(prep.segs) do
+        if seg.kind == "raw" and hasRealText(seg.text) and charLen(withoutNoise(seg.text)) >= 2 then return true end
+    end
+    return false
 end
 
 -- Compatibility: one call, English terms substituted straight into the text

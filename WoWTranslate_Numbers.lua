@@ -9,6 +9,7 @@ local DIGIT = { ["零"] = 0, ["一"] = 1, ["二"] = 2, ["两"] = 2, ["三"] = 3,
 local UNIT = { ["十"] = 10, ["百"] = 100, ["千"] = 1000, ["万"] = 10000 }
 
 -- "四百一组" is 400 a stack, not 410
+local CLAUSE = { ["，"] = true, ["。"] = true, ["！"] = true, ["？"] = true, ["、"] = true, ["；"] = true }
 local PIECES = {}
 for c in string.gfind("个组瓶条次件把张本套只颗块份根包朵", "[\224-\239][\128-\191][\128-\191]") do PIECES[c] = true end
 
@@ -121,6 +122,17 @@ local function places(c, i)
             if not v then break end
             pos = pos + 1
         end
+    end
+    -- "差奶和T", "缺T和奶": without numbers it takes two roles to be sure
+    if table.getn(list) == 0 and verb == "need" then
+        while true do
+            local behind, role = anyOf(c, pos, ROLES)
+            if not behind or (string.find(c[behind - 1], "^%a$") and c[behind] and string.find(c[behind], "^%a$")) then break end
+            table.insert(list, role)
+            pos = behind
+            if (c[pos] == "和" or c[pos] == "、" or c[pos] == "/" or c[pos] == " ") and anyOf(c, pos + 1, ROLES) then pos = pos + 1 else break end
+        end
+        if table.getn(list) < 2 then return nil end
     end
     if table.getn(list) == 0 then return nil end
     return " " .. verb .. " " .. table.concat(list, ", ") .. " ", pos
@@ -240,6 +252,41 @@ end
 local MATERIAL = {}
 for _, m in ipairs(chars("锭矿条牙色属针丝刚带戒刃叶棒剑团行")) do MATERIAL[m] = true end
 
+-- "20金一个": 20g each
+local PER = { ["组"] = " per stack ", ["次"] = " per run " }
+for _, m in ipairs(chars("个件把张瓶颗块条根只本")) do PER[m] = " each " end
+
+-- "我42级", "四十二级", "1-60级"
+local function level(c, i)
+    local pos, me = i, false
+    if c[i] == "我" then
+        me, pos = true, i + 1
+        if c[pos] == "是" then pos = pos + 1 end
+    end
+    if c[pos - 1] and not me and string.find(c[pos - 1], "^[%a%d%-~%+]$") then return nil end
+    local value, next = number(c, pos)
+    if not value or value > 63 or value < 1 or value ~= math.floor(value) then return nil end
+    local text = tostring(value)
+    if c[next] == "-" or c[next] == "~" or c[next] == "到" then
+        local upper, behind = number(c, next + 1)
+        if upper and upper <= 63 then text, next = text .. "-" .. upper, behind end
+    end
+    if c[next] ~= "级" then return nil end
+    return (me and " I'm level " or " level ") .. text .. " ", next + 1
+end
+
+-- "出30组符文布", "收2组": stacks, only behind buying and selling words
+local TRADE = { ["出"] = "WTS", ["收"] = "WTB", ["卖"] = "WTS" }
+local function stacks(c, i)
+    local verb = TRADE[c[i]]
+    if not verb or (c[i - 1] and string.byte(c[i - 1]) >= 128 and not CLAUSE[c[i - 1]]) then return nil end
+    local value, next = number(c, i + 1)
+    if not value then return nil end
+    if c[next] == "组" then return " " .. verb .. " " .. value .. (value == 1 and " stack " or " stacks "), next + 1 end
+    if PER[c[next]] and c[next] ~= "次" then return " " .. verb .. " " .. value .. " ", next + 1 end
+    return nil
+end
+
 local function amount(c, i)
     if i > 1 and (string.find(c[i - 1], "^[%d%.]$") or c[i - 1] == "第") then return nil end
     local value, pos, big = number(c, i)
@@ -249,6 +296,8 @@ local function amount(c, i)
         local unit = c[pos] == "金" and "g" or "s"
         pos = pos + 1
         if c[pos] == "币" then pos = pos + 1 end
+        local per = c[pos] == "一" and PER[c[pos + 1]]
+        if per then return " " .. value .. unit .. per, pos + 2 end
         return " " .. value .. unit .. " ", pos
     end
     if big then
@@ -259,9 +308,9 @@ local function amount(c, i)
     return nil
 end
 
-local RULES = { places, weekday, clock, duration, amount }
+local RULES = { places, weekday, clock, duration, level, stacks, amount }
 
-local TRIGGERS = { "缺", "差", "来", "求", "要", "周", "星期", "礼拜", "点", "时", "分钟", "钟头", "天", "金", "银", "百", "千", "万" }
+local TRIGGERS = { "级", "出", "收", "卖", "缺", "差", "来", "求", "要", "周", "星期", "礼拜", "点", "时", "分钟", "钟头", "天", "金", "银", "百", "千", "万" }
 
 function WoWTranslate_ChineseNumbers(text)
     local needed = false

@@ -15,7 +15,7 @@
 
 - **Foreign chat becomes English** as it arrives: Chinese, Japanese, Korean and Russian. Item links keep working.
 - **It knows the game.** Thousands of Chinese WoW terms, item names, boss names, group adverts, enchant price lists, times and prices.
-- **You can answer.** Type English, and Chinese players read Chinese (off until you turn it on).
+- **You can answer.** Type English, and Chinese, Russian or Korean players read their own language (off until you turn it on).
 - **You can teach it.** Click a bad translation and write a better one.
 - **Nothing to set up.** No account, no key, no server of your own.
 
@@ -85,7 +85,7 @@ The DLL sends text only to the address the addon gives it. It has no keys, no se
 
 - Work happens on `dev`. A push to `main`, or *Run workflow* on the Release action, tests, tags and publishes the version in `WoWTranslate.toc`; it needs a section in `CHANGELOG.md`.
 - `sh tests/run.sh` runs all tests (Lua 5.1; the game itself uses 5.0). `sh scripts/package.sh` builds the zip. `dll/build.sh` builds the DLL with MinGW-w64.
-- **Words**: Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `WoWTranslate.lua`, so that saved answers are looked up again.
+- **Words**: Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), English to Russian and Korean in `WoWTranslate_OutPhrases_Langs.lua`, player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `WoWTranslate.lua`, so that saved answers are looked up again.
 - **Generated, do not edit**: `WoWTranslate_GlossaryData.lua`, `WoWTranslate_Names*.lua` and `WoWTranslate_Fixes*.lua` (`tools/sync_from_wrynnpost.py`, from the wrynnpost Discord bot), `WoWTranslate_Pinyin.data.lua` (`tools/make_pinyin.py`).
 - **For other addons**: `WoWTranslate_ResolveOrQueue`, `WoWTranslate_LookupSync`, `WoWTranslate_PrepareOutgoing`.
 

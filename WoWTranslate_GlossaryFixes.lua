@@ -158,5 +158,65 @@ for cn, en in pairs({
     fixes["收" .. cn] = "recruiting " .. en
 end
 
+-- Sentences and set phrases LibreTranslate's Chinese model gets wrong (checked
+-- with the model itself, version 3.5). They also match inside longer lines.
+for cn, en in pairs({
+    -- quests
+    ["有人一起做任务吗"] = "anyone want to quest together?", ["一起做任务"] = "quest together", ["在哪里交"] = "where do I turn it in",
+    ["在哪交"] = "where do I turn it in", ["在哪刷新"] = "where does it spawn", ["在哪里刷新"] = "where does it spawn", ["谁知道"] = "does anyone know",
+    ["这个怪"] = "this mob", ["这个任务"] = "this quest", ["有人知道怎么去"] = "does anyone know how to get to", ["怎么去"] = "how do I get to",
+    ["怎么开门"] = "how do I get in", ["帮我杀一下"] = "help me kill", ["谁能帮我"] = "can someone help me", ["来人帮忙"] = "need help",
+    ["抢我怪"] = "is stealing my mobs", ["别抢怪"] = "don't steal mobs", ["别抢矿"] = "don't steal the ore", ["我先看到的"] = "I saw it first",
+    ["在杀人"] = "is killing people", ["大家小心"] = "be careful everyone",
+    -- in the group
+    ["我被控了"] = "I'm crowd-controlled", ["被控了"] = "is crowd-controlled", ["快驱散"] = "dispel quickly", ["等我喝口蓝"] = "let me drink first", ["喝口蓝"] = "drink for mana",
+    ["再打"] = "then fight", ["都散开"] = "spread out", ["散开"] = "spread out", ["别乱开怪"] = "don't pull randomly", ["先杀左边"] = "kill the left one first",
+    ["先杀右边"] = "kill the right one first", ["谁把怪引过来了"] = "who pulled the mobs?", ["绑一个"] = "put one on", ["给治疗绑一个"] = "put one on the healer", ["有没有灵魂石"] = "is there a soulstone?",
+    ["慢点"] = "slow down", ["速度来"] = "come quickly", ["来了就开"] = "starting as soon as you join", ["准备开了"] = "about to start", ["几点开始"] = "what time does it start", ["晚上几点"] = "what time tonight",
+    ["开始打本"] = "start the run", ["几点开始打本"] = "what time does the run start", ["修装备"] = "repair", ["我先去修装备"] = "I'll go repair first", ["刚才掉线了"] = "I got disconnected", ["经常掉线"] = "I disconnect a lot",
+    ["我网络不好"] = "my internet is bad", ["刚下班"] = "just got off work", ["等我十分钟"] = "give me 10 minutes",
+    ["还缺人吗"] = "still need people?", ["你们的团"] = "your raid", ["有经验的"] = "experienced", ["有经验的治疗"] = "experienced healers", ["自由roll"] = "free roll", ["装备自由roll"] = "gear is free roll",
+    ["会开锁的贼"] = "rogue who can pick locks", ["会开锁的"] = "who can pick locks", ["熟悉路线的"] = "people who know the route", ["抢劫任务"] = "heist quest", ["来个高级号带一下"] = "need a high level to carry",
+    ["快刷"] = "fast run", ["归我"] = "is mine", ["出马归我"] = "mount is reserved for me", ["坐骑拍卖"] = "mount is auctioned", ["强力输出"] = "strong DPS", ["包装备"] = "gear guaranteed",
+    ["已经打过了"] = "already done", ["今天CD已经打过了"] = "already done this lockout", ["下周再来"] = "I'll come next week", ["我想参加"] = "I want to join",
+    ["守农场"] = "defend the Farm", ["来几个人守"] = "need a few people to defend", ["对面有高手"] = "the other side is strong", ["打不过"] = "can't beat them",
+    -- people
+    ["不好意思"] = "sorry", ["谢谢你的帮助"] = "thanks for your help", ["不用谢"] = "you're welcome", ["应该的"] = "no problem", ["哈哈哈笑死我了"] = "hahaha I'm dying of laughter", ["笑死我了"] = "I'm dying of laughter",
+    ["加个好友"] = "add me as a friend", ["以后一起玩"] = "let's play together again", ["吃饭去了"] = "going to eat", ["一会回来"] = "back in a bit", ["老婆叫我了"] = "my wife is calling me", ["先下了"] = "logging off",
+    ["新人求公会"] = "new player looking for a guild", ["公会招人"] = "guild is recruiting", ["我们公会招人"] = "our guild is recruiting", ["欢迎新手和老玩家"] = "new and old players welcome", ["每天晚上在线"] = "online every evening",
+    ["多少级了"] = "what level", ["你多少级了"] = "what level are you?", ["要不要一起升级"] = "want to level together?", ["一起升级"] = "level together", ["恭喜发财"] = "wishing you prosperity", ["春节快乐"] = "Happy Chinese New Year",
+    ["我的英语不好"] = "my English is bad", ["心态崩了"] = "I'm devastated", ["老玩家"] = "experienced players",
+    -- trade
+    ["多少钱卖"] = "how much?", ["便宜点"] = "cheaper", ["能便宜点吗"] = "can you go cheaper?", ["我没那么多金币"] = "I don't have that much gold", ["这把剑"] = "this sword", ["这把武器"] = "this weapon", ["这把斧"] = "this axe",
+    ["这件我不要"] = "I don't want this one", ["你拿吧"] = "you take it", ["让给我好吗"] = "can I have it?", ["这个装备我需要"] = "I need this item", ["想要的密我"] = "whisper me if you want it", ["有多少要多少"] = "buying any amount",
+    ["有多少收多少"] = "buying any amount", ["给小费"] = "will tip", ["有小费"] = "will tip", ["给钱"] = "will pay", ["长期收"] = "always buying", ["打包便宜"] = "cheaper as a bundle", ["材料自备"] = "I have the mats", ["材料自带"] = "bring your own mats",
+    ["价格便宜"] = "cheap", ["安全可靠"] = "safe and reliable", ["价格太高了"] = "prices are too high", ["什么价格"] = "what price", ["现在什么价格"] = "what do they cost now", ["草药现在"] = "herbs now", ["草药"] = "herbs", ["免费做"] = "crafting for free",
+    ["可以做瞄准镜"] = "can make scopes", ["瞄准镜"] = "scope", ["有没有人带小号刷本"] = "can anyone boost my alt?", ["不要跟他交易"] = "don't trade with them", ["卖金币的都去死"] = "to hell with gold sellers", ["代练冲级"] = "power-leveling service",
+    ["谁有传送门去"] = "who has a portal to", ["开个门去"] = "please open a portal to",
+    ["铁锭"] = "Iron Bar", ["铜锭"] = "Copper Bar", ["青铜锭"] = "Bronze Bar", ["银锭"] = "Silver Bar", ["金锭"] = "Gold Bar", ["秘银锭"] = "Mithril Bar", ["瑟银锭"] = "Thorium Bar",
+    ["便宜卖了"] = "selling cheap", ["价格好商量"] = "price negotiable", ["没人买"] = "nobody buys it", ["有大量"] = "I have lots of",
+    ["掉了什么"] = "what did it drop?", ["开个锁"] = "open a lock", ["帮忙开个锁"] = "please open a lock for me",
+    -- the game
+    ["我包满了"] = "my bags are full", ["包满了"] = "bags are full",
+    ["我的号"] = "my character", ["新号"] = "new character", ["去不了"] = "can't go", ["刚死"] = "just died", ["快死了"] = "is almost dead", ["给我加个血"] = "heal me please", ["给个"] = "please give me",
+    ["听指挥"] = "follow the raid leader", ["请指挥一下"] = "please tell me what to do", ["不知道打法"] = "I don't know the tactics", ["几点活动"] = "what time do you raid?", ["骂人的举报了"] = "I reported the one swearing",
+    ["谁能帮我杀一下"] = "can someone help me kill", ["动不了"] = "can't move", ["再打叉叉"] = "then Cross", ["先打骷髅"] = "Skull first",
+    ["服务器卡死了"] = "the server is lagging badly", ["这么卡"] = "so laggy", ["服务器怎么这么卡"] = "why is the server so laggy", ["什么时候维护"] = "when is the maintenance", ["插件报错了"] = "my addon shows an error", ["怎么办"] = "what do I do?",
+    ["天赋怎么点"] = "how should I spend talents", ["单刷最厉害"] = "is best for soloing", ["哪个职业"] = "which class", ["什么宠物好"] = "what pet is good", ["能不能当坦克"] = "can they tank?", ["伤害怎么样"] = "how is the damage?",
+    ["萨满增强"] = "Enhancement Shaman", ["在哪里弄"] = "where do I get it?", ["死了还能玩吗"] = "can you still play after you die?", ["不要吵架"] = "stop arguing", ["排队要多久"] = "how long is the queue?", ["有人打战场吗"] = "anyone for battlegrounds?",
+}) do fixes[cn] = en end
+
+-- "我是战士", "求战士": a class behind these words
+for cn, en in pairs({
+    ["战士"] = "a Warrior", ["法师"] = "a Mage", ["盗贼"] = "a Rogue", ["萨满"] = "a Shaman", ["牧师"] = "a Priest", ["猎人"] = "a Hunter",
+    ["术士"] = "a Warlock", ["德鲁伊"] = "a Druid", ["小德"] = "a Druid", ["圣骑士"] = "a Paladin", ["骑士"] = "a Paladin",
+    ["坦克"] = "a tank", ["治疗"] = "a healer", ["奶妈"] = "a healer", ["奶德"] = "a Resto Druid", ["奶骑"] = "a Holy Paladin", ["奶萨"] = "a Resto Shaman", ["暗牧"] = "a Shadow Priest",
+}) do
+    fixes["我是" .. cn] = "I'm " .. en
+    fixes["那个" .. cn] = "that " .. string.sub(en, 3)
+    fixes["左边那个" .. cn] = "the " .. string.sub(en, 3) .. " on the left"
+    fixes["右边那个" .. cn] = "the " .. string.sub(en, 3) .. " on the right"
+end
+
 WoWTranslateGlossary = WoWTranslateGlossary or {}
 for term, english in pairs(fixes) do WoWTranslateGlossary[term] = english end
