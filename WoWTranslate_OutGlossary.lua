@@ -205,8 +205,6 @@ WoWTranslateOutGlossary["healthstone"] = "治疗石"
 -- ============================================================================
 -- COMBAT CALLOUTS
 -- ============================================================================
-WoWTranslateOutGlossary["Interrupt"] = "打断"
-WoWTranslateOutGlossary["interrupt"] = "打断"
 WoWTranslateOutGlossary["Taunt"] = "嘲讽"
 WoWTranslateOutGlossary["taunt"] = "嘲讽"
 WoWTranslateOutGlossary["Dispel"] = "驱散"
@@ -532,12 +530,6 @@ WoWTranslateOutGlossary["Fear Ward"] = "反恐惧"
 WoWTranslateOutGlossary["fear ward"] = "反恐惧"
 WoWTranslateOutGlossary["Focus fire"] = "集火"
 WoWTranslateOutGlossary["focus fire"] = "集火"
-WoWTranslateOutGlossary["Switch target"] = "转火"
-WoWTranslateOutGlossary["switch target"] = "转火"
-WoWTranslateOutGlossary["Kite"] = "风筝"
-WoWTranslateOutGlossary["kite"] = "风筝"
-WoWTranslateOutGlossary["Kiting"] = "风筝"
-WoWTranslateOutGlossary["kiting"] = "风筝"
 WoWTranslateOutGlossary["Cleanse"] = "净化"
 WoWTranslateOutGlossary["cleanse"] = "净化"
 WoWTranslateOutGlossary["Cure Poison"] = "解毒"
@@ -592,8 +584,6 @@ WoWTranslateOutGlossary["Threat"] = "仇恨"
 WoWTranslateOutGlossary["threat"] = "仇恨"
 WoWTranslateOutGlossary["Armor"] = "护甲"
 WoWTranslateOutGlossary["armor"] = "护甲"
-WoWTranslateOutGlossary["Enchant"] = "附魔"
-WoWTranslateOutGlossary["enchant"] = "附魔"
 
 -- ============================================================================
 -- SOCIAL / CHAT (ADDITIONAL)
@@ -613,8 +603,6 @@ WoWTranslateOutGlossary["Whisper me to join"] = "来的密"
 WoWTranslateOutGlossary["leave raid"] = "退团"
 WoWTranslateOutGlossary["Leave raid"] = "退团"
 WoWTranslateOutGlossary["convert to raid"] = "转团"
-WoWTranslateOutGlossary["Quest"] = "任务"
-WoWTranslateOutGlossary["quest"] = "任务"
 WoWTranslateOutGlossary["elite mob"] = "精英怪"
 WoWTranslateOutGlossary["trash mob"] = "小怪"
 
@@ -767,8 +755,6 @@ WoWTranslateOutGlossary["dmf"]              = "暗月马戏团"
 -- ============================================================================
 -- SUMMON / STONE CALLOUTS (outgoing)
 -- ============================================================================
-WoWTranslateOutGlossary["Can summon"]       = "可拉"
-WoWTranslateOutGlossary["can summon"]       = "可拉"
 WoWTranslateOutGlossary["At the gate"]      = "到门口"
 WoWTranslateOutGlossary["at the gate"]      = "到门口"
 WoWTranslateOutGlossary["Ready?"]           = "来不来？"
@@ -801,6 +787,12 @@ for english, chinese in pairs({
     ["auction house"] = "拍卖行", ["on ah"] = "在拍卖行", ["on the ah"] = "在拍卖行", ["in the ah"] = "在拍卖行", ["dm me"] = "私聊我", ["per run"] = "一次", ["per stack"] = "一组", ["in rl"] = "现实中", ["irl"] = "现实中",
     ["sunken temple"] = "神庙", ["spirit of zandalar"] = "祖格BUFF", ["click stone"] = "点石头", ["inv pls"] = "组我", ["mailbox"] = "邮箱", ["flight path"] = "飞行点", ["hearthstone"] = "炉石",
     ["guild is recruiting"] = "公会收人", ["guild recruiting"] = "公会收人", ["mage"] = "法师", ["warrior"] = "战士",
+    ["boss"] = "BOSS", ["bosses"] = "BOSS", ["mob"] = "小怪", ["mobs"] = "小怪", ["adds"] = "小怪", ["elite"] = "精英怪",
+    ["staff"] = "法杖", ["dagger"] = "匕首", ["mace"] = "锤", ["shield"] = "盾牌", ["trinket"] = "饰品", ["cloak"] = "披风",
+    ["bracers"] = "护腕", ["leggings"] = "腿甲", ["wand"] = "魔杖", ["polearm"] = "长柄武器",
+    ["aggro"] = "仇恨", ["buff"] = "BUFF", ["buffs"] = "BUFF", ["debuff"] = "DEBUFF", ["cooldown"] = "CD", ["cooldowns"] = "CD",
+    ["leveling group"] = "练级队", ["quest item"] = "任务物品", ["soft reserved"] = "软保留", ["hard reserved"] = "硬保留",
+    ["raid"] = "团本", ["bank"] = "银行",
     ["summon me"] = "拉我", ["invite me"] = "组我", ["inv me"] = "组我", ["lf summon"] = "求拉", ["wts"] = "出", ["wtb"] = "收",
     ["boost"] = "带刷", ["last spot"] = "最后一个位置",
 }) do WoWTranslateOutGlossary[english] = chinese end
@@ -919,6 +911,9 @@ function WoWTranslate_CheckOutGlossaryExact(text)
     return outLowerMap[strlower(text)]
 end
 
+-- no "s": "10s" is ten seconds. "5g 50s" arrives here as "5G50Y".
+local OUT_MONEY = { g = "金", gold = "金", golds = "金", silver = "银", y = "银", k = "", kg = "金" }
+
 function WoWTranslate_CheckOutGlossaryPartial(text)
     BuildOutGlossaryCache()
     local buckets = outBucketsCache
@@ -967,6 +962,27 @@ function WoWTranslate_CheckOutGlossaryPartial(text)
             end
         end
         prevIsAlnum = isAlphanumeric(b1)
+    end
+
+    -- prices: left to the translator "50g" became "fifty thousand"
+    local from = 1
+    while true do
+        local ps, pe, amount, unit = string.find(lowerText, "(%d[%d%.%-]*)%s?(%a+)", from)
+        if not ps then break end
+        local money = OUT_MONEY[unit]
+        if money and not isAlphanumeric(strbyte(text, ps - 1)) and strsub(lowerText, ps - 1, ps - 1) ~= "/" then
+            if unit == "k" or unit == "kg" then
+                local value = tonumber(amount)
+                amount = value and tostring(value * 1000)
+            end
+            if amount then
+                if not candidates then candidates = {} end
+                candCount = candCount + 1
+                -- "~" sorts first among equals; the length wins over a term inside
+                candidates[candCount] = { startPos = ps, endPos = pe, key = "~", keyLen = 100, replacement = amount .. money }
+            end
+        end
+        from = pe + 1
     end
 
     if candCount == 0 then

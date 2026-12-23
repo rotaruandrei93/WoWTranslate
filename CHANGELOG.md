@@ -3,7 +3,7 @@
 New versions are released from here: see `.github/workflows/release.yml`.
 
 ## 3.4
-- **Your messages read better in Chinese.** About 250 everyday lines ("inv pls", "omw", "can you summon me", "thanks for the group") and simple adverts are sent the way Chinese players write them, without asking the server. Wrong terms were removed, and a term is never replaced inside another word any more.
+- **Your messages read better in Chinese.** About 300 everyday lines ("inv pls", "omw", "can you summon me"), common sentences ("how much for [item]", "I am a resto druid") and simple adverts are sent the way Chinese players write them, without asking the server. Prices are protected: the translator turned "I will pay 50g" into fifty thousand. Wrong terms were removed, and a term is never replaced inside another word any more.
 - **Numbers, times and group places**: 两千五 is 2500, 缺一个坦两个奶 is "need 1 tank, 2 healers", 每周三 is "every Wednesday", 今晚八点半 is "tonight 8:30 pm", 一个半小时 is "1.5 hours".
 - **Names by sound**: a name with no sensible translation is shown as it is pronounced (萱萱 is "Xuanxuan"). The tooltip shows both, "Bench (Bandeng)".
 - Settings of the old translation services (Azure, Google, OpenAI) are removed from your saved file.

@@ -81,6 +81,32 @@ local P = {
     ["any enchanter around"] = "有附魔师在吗", ["any mage around"] = "有法师在吗", ["any warlock around"] = "有术士在吗",
     ["can you craft"] = "你能做吗", ["do you have mats"] = "你有材料吗", ["i have mats"] = "我有材料",
     ["pst"] = "私聊我", ["whisper me"] = "密我",
+    ["i sent you the mats"] = "材料邮寄给你了", ["i sent it"] = "寄给你了", ["check your mail"] = "看一下邮箱",
+    -- sentences the translator gets wrong
+    ["lol"] = "哈哈", ["haha"] = "哈哈", ["lmao"] = "哈哈哈", ["what"] = "什么", ["why"] = "为什么", ["who"] = "谁",
+    ["roll for loot"] = "Roll装备", ["repair"] = "修一下装备", ["repair your armor"] = "修一下装备", ["repair your gear"] = "修一下装备",
+    ["i need to repair"] = "我得去修装备", ["kite the boss"] = "风筝BOSS", ["kite it"] = "风筝它", ["interrupt"] = "打断",
+    ["interrupt the heal"] = "打断治疗", ["interrupt the boss"] = "打断BOSS", ["stay behind the boss"] = "站在BOSS背后",
+    ["get behind the boss"] = "站到BOSS背后", ["move out of the fire"] = "别站在火里", ["don't stand in fire"] = "别站在火里",
+    ["don't stand in the fire"] = "别站在火里", ["you have aggro"] = "你OT了", ["you pulled aggro"] = "你OT了",
+    ["i have aggro"] = "我OT了", ["watch aggro"] = "注意仇恨", ["wait for aggro"] = "等仇恨", ["let me tank"] = "我来坦",
+    ["i will tank"] = "我来坦", ["i will heal"] = "我来奶", ["you tank"] = "你来坦", ["you heal"] = "你来奶",
+    ["i pulled by accident"] = "我误拉了", ["sorry i pulled by accident"] = "不好意思，我误拉了",
+    ["let me drink"] = "我先喝口水", ["let me drink first"] = "我先喝口水", ["drinking"] = "喝水中",
+    ["we wiped"] = "我们灭了", ["everyone run back"] = "大家跑尸回来", ["run back"] = "跑尸回来", ["running back"] = "跑尸中",
+    ["give me buffs"] = "给我上BUFF", ["you play very well"] = "你打得很好", ["you play well"] = "你打得很好",
+    ["well done"] = "干得漂亮", ["thanks for waiting"] = "谢谢你们等我", ["sorry i am late"] = "不好意思，我来晚了",
+    ["i got disconnected"] = "我掉线了", ["i disconnected"] = "我掉线了", ["disconnected"] = "掉线了", ["dc"] = "掉线了", ["lag"] = "卡了",
+    ["i am lagging"] = "我卡了", ["my internet is bad"] = "我网络不好", ["i have never done this dungeon"] = "我第一次打这个副本",
+    ["i have never done this dungeon before"] = "我第一次打这个副本", ["first time here"] = "我第一次来", ["i am new"] = "我是新手",
+    ["do you know the tactics"] = "你知道打法吗", ["who is the raid leader"] = "谁是团长", ["who is leader"] = "谁是队长",
+    ["can you dispel me"] = "能驱散我吗", ["dispel me"] = "驱散我", ["is it soft reserved"] = "这个是软保留的吗",
+    ["is this soft reserved"] = "这个是软保留的吗", ["is this item soft reserved"] = "这件是软保留的吗",
+    ["one more to click"] = "再来一个点石头的", ["need one more to click the stone"] = "再来一个点石头的",
+    ["i can summon"] = "我能拉人", ["i will summon"] = "我来拉人", ["we can summon"] = "我们能拉人", ["can you share the quest"] = "能共享任务吗",
+    ["share quest"] = "共享任务", ["share the quest"] = "共享任务", ["where do i turn in this quest"] = "这个任务在哪交",
+    ["do you want to join our guild"] = "想加入我们公会吗", ["do you want to join"] = "想来吗", ["want to join"] = "来吗",
+    ["are you free"] = "你有空吗", ["switch target"] = "转火",
 }
 
 -- short forms the translator does not know; also cleans what it gets to read
@@ -120,10 +146,66 @@ local function normalize(clause)
     clause = string.gsub(clause, "^[%s%-]+", "")
     clause = string.gsub(clause, "%s+$", "")
     clause = string.gsub(clause, "i'm", "i am")
+    clause = string.gsub(clause, "i'll", "i will")
+    clause = string.gsub(clause, "who's", "who is")
+    clause = string.gsub(clause, "where's", "where is")
     clause = string.gsub(clause, "what's", "what is")
     clause = string.gsub(clause, "^please ", "")
     clause = string.gsub(clause, " please$", "")
     return clause
+end
+
+-- Sentence patterns. The slot is a known WoW term, an item link or a number.
+-- %1 in the Chinese is the slot; "吗" sentences are asked, with or without "?".
+local PATTERNS = {
+    { "^i am an? (.+)$", "我是%1" }, { "^i am level (%d+)$", "我%1级" }, { "^i am lvl (%d+)$", "我%1级" }, { "^level (%d+)$", "%1级" },
+    { "^any (.+) around$", "有%1在吗" }, { "^any (.+) here$", "有%1在吗" }, { "^is there an? (.+)$", "有%1吗" },
+    { "^do you have (.+)$", "你有%1吗" }, { "^does anyone have (.+)$", "谁有%1" }, { "^who has (.+)$", "谁有%1" },
+    { "^how much for (.+)$", "%1多少钱" }, { "^how much is (.+)$", "%1多少钱" }, { "^how much do you want for (.+)$", "%1你要多少钱" },
+    { "^price for (.+)$", "%1什么价" }, { "^price of (.+)$", "%1什么价" }, { "^i will pay (.+)$", "我出%1", "price" },
+    { "^i can pay (.+)$", "我能出%1", "price" }, { "^i have (.+)$", "我有%1" }, { "^i need (.+)$", "我需要%1" }, { "^we need (.+)$", "我们缺%1" },
+    { "^i am selling (.+)$", "我出%1" }, { "^i want to buy (.+)$", "我想买%1" }, { "^i am looking for (.+)$", "我在找%1" },
+    { "^can you craft (.+)$", "你能做%1吗" }, { "^can anyone craft (.+)$", "有人能做%1吗" }, { "^i can craft (.+)$", "我能做%1" },
+    { "^can you trade me (.+)$", "能把%1交易给我吗" }, { "^can i have (.+)$", "能给我%1吗" }, { "^can i buy (.+)$", "我能买%1吗" },
+    { "^where is (.+)$", "%1在哪" }, { "^i am in (.+)$", "我在%1" }, { "^i am at (.+)$", "我在%1" }, { "^go to (.+)$", "去%1" },
+    { "^come to (.+)$", "来%1" }, { "^meet me in (.+)$", "在%1见" }, { "^meet me at (.+)$", "在%1见" }, { "^meet in (.+)$", "在%1见" },
+    { "^can you port me to (.+)$", "能开门送我去%1吗" }, { "^port to (.+)$", "求去%1的门" }, { "^portal to (.+)$", "求去%1的门" },
+    { "^(.+) only$", "只要%1" }, { "^wait for (.+)$", "等%1" }, { "^kill (.+) first$", "先杀%1" }, { "^heal (.+)$", "奶%1" },
+    { "^brb (%d+) mins?$", "离开%1分钟" }, { "^brb (%d+) minutes?$", "离开%1分钟" }, { "^back in (%d+) mins?$", "%1分钟后回来" },
+    { "^back in (%d+) minutes?$", "%1分钟后回来" }, { "^(%d+) mins?$", "%1分钟" }, { "^(%d+) minutes?$", "%1分钟" },
+    { "^i will be there in (%d+) minutes?$", "我%1分钟后到" }, { "^gz on level (%d+)$", "恭喜升到%1级" },
+}
+
+local MONEY = { g = "金", gold = "金", silver = "银" }
+
+local function slotText(slot, kind)
+    slot = string.gsub(slot, "^the ", "")
+    slot = string.gsub(slot, "^an? ", "")
+    slot = string.gsub(slot, "^some ", "")
+    local _, _, amount, unit = string.find(slot, "^(%d[%d%.]*)%s?(%a+)$")
+    if amount and MONEY[unit] then return amount .. MONEY[unit] end
+    if kind == "price" then return nil end
+    if string.find(slot, "^%d+$") then return slot end
+    local _, _, link = string.find(slot, "^\1(%d+)\1$")
+    if link then return " http://ph.wt/" .. link .. " " end
+    local term = WoWTranslate_CheckOutGlossaryExact and (WoWTranslate_CheckOutGlossaryExact(slot)
+        or string.find(slot, "s$") and WoWTranslate_CheckOutGlossaryExact(string.sub(slot, 1, -2)))
+    return term or nil
+end
+
+local function fromPattern(clause)
+    for i = 1, table.getn(PATTERNS) do
+        local p = PATTERNS[i]
+        local _, _, slot = string.find(clause, p[1])
+        if slot then
+            local cn = slotText(slot, p[3])
+            if cn then
+                local s, e = string.find(p[2], "%1", 1, true)
+                return string.sub(p[2], 1, s - 1) .. cn .. string.sub(p[2], e + 1)
+            end
+        end
+    end
+    return nil
 end
 
 local function lookup(clause, question)
@@ -131,6 +213,7 @@ local function lookup(clause, question)
     local full = normalize(expandWords(clause))
     if question and P[plain .. "?"] then return P[plain .. "?"] .. "？" end
     local hit = P[plain] or P[full]
+    if not hit then hit = fromPattern(plain) or fromPattern(full) end
     if hit then return hit .. (question and "？" or "") end
     if question then return nil end
     return WoWTranslate_CheckOutGlossaryExact and WoWTranslate_CheckOutGlossaryExact(plain) or nil
@@ -138,7 +221,9 @@ end
 
 -- The whole message in Chinese when every clause of it is known, else nil.
 function WoWTranslate_OutPhrase(text)
-    if not text or string.find(text, "http://", 1, true) or string.find(text, "[\128-\255]") then return nil end
+    if not text or string.find(text, "[\128-\255]") then return nil end
+    text = string.gsub(text, "http://ph%.wt/(%d+)", "\1%1\1")       -- item links
+    if string.find(text, "http://", 1, true) then return nil end
     local whole = not string.find(text, "?", 1, true) and lookup(text, false)
     if whole then return whole end
     local out, pos, len = {}, 1, string.len(text)
