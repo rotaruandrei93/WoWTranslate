@@ -402,28 +402,6 @@ local function LooksLikeTrade(text)
     return false
 end
 
--- "周一晚7点半" -> "周一 7:30 pm", "今晚8点" -> "tonight 8 pm"
-local NIGHTS = {
-    { "今天晚上", "tonight " }, { "今晚上", "tonight " }, { "今晚", "tonight " },
-    { "明天晚上", "tomorrow " }, { "明晚", "tomorrow " },
-    { "每天晚上", "every day " }, { "每晚", "every day " },
-    { "晚上", " " }, { "晚", " " },
-}
-local function ReplaceEveningTimes(text)
-    if not string.find(text, "晚", 1, true) or not string.find(text, "点", 1, true) then return text end
-    local function clock(prefix, hour, suffix)
-        local h = tonumber(hour)
-        if h < 5 or h > 11 then return nil end
-        return prefix .. h .. suffix .. " pm "
-    end
-    for i = 1, table.getn(NIGHTS) do
-        local cn, en = NIGHTS[i][1], NIGHTS[i][2]
-        text = string.gsub(text, "(" .. cn .. "(%d+)点半)", function(all, h) return clock(en, h, ":30") or all end)
-        text = string.gsub(text, "(" .. cn .. "(%d+)点)", function(all, h) return clock(en, h, "") or all end)
-    end
-    return text
-end
-
 -- Enchant price lists: "15敏捷90G" -> "+15 Agility 90G". Done before the
 -- glossary, which would cut "15敏捷" into its entry "15敏" and a stray 捷.
 local ENCHANT_STATS = {
@@ -460,6 +438,7 @@ local function ReplaceEnchantStats(text)
     -- "24治疗" is healing power, "2治疗" is two healers
     text = string.gsub(text, "%+?(%d%d+)治疗", function(n)
         if tonumber(n) >= 12 then return "+" .. n .. " Healing Power " end
+        return n .. "治疗"      -- Lua 5.0 deletes the match when nil is returned
     end)
     -- only with a price behind it: "100血" can also be "at 100% health"
     text = string.gsub(text, "(%d+)血(%d+[Gg])", "+%1 Health %2")
@@ -482,7 +461,7 @@ local function PreprocessIncoming(text)
         text = ReplaceSlangNumber(text, "999", "res me", false, true)
         text = ReplaceSlangNumber(text, "11", "yes", true, false)
     end
-    text = ReplaceEveningTimes(text)
+    text = WoWTranslate_ChineseNumbers(text)
     text = ReplaceEnchantStats(text)
     -- 密 alone, or in front of a player name, is "whisper"
     if string.find(text, "^\229\175\134[%. !?]*$") then return "whisper" end
@@ -1317,6 +1296,9 @@ local function ResolvePlayerDisplayName(rawName, callback)
     local cached, found = WoWTranslate_CacheGet(cacheKey)
     if found then callback(cached); return end
 
+    local sound = WoWTranslate_NameWithoutServer(rawName)
+    if sound then callback(sound); return end
+
     local nameLang = DetectSourceLanguage(rawName)
     if not nameLang then callback(rawName); return end
 
@@ -1343,12 +1325,14 @@ local function ResolvePlayerDisplayName(rawName, callback)
     end
 
     local ok = WoWTranslate_API.Translate(WoWTranslate_CleanName(rawName), function(translation, err)
-        if translation and translation ~= "" then
-            local capitalized = ApplyNameCapitalization(translation)
+        local name = translation
+        if translation or err == "empty answer" then name = WoWTranslate_NameFromServer(rawName, translation) end
+        if name and name ~= "" then
+            local capitalized = ApplyNameCapitalization(name)
             WoWTranslate_CacheSave(cacheKey, capitalized)
             finish(capitalized)
         else
-            finish(rawName)
+            finish(WoWTranslate_Pinyin(rawName) or rawName)     -- no server right now
         end
     end, nameLang)
 
@@ -3674,13 +3658,16 @@ function Outgoing.TranslateText(plain, callback)
     local text, terms = plain, nil
 
     if from == "en" and to == "zh" then
-        local exact = WoWTranslate_CheckOutGlossaryExact(plain)
+        local exact = WoWTranslate_OutPhrase(plain) or WoWTranslate_CheckOutGlossaryExact(plain)
         if exact then callback(exact) return end
-        plain = PreprocessOutgoing(plain)
+        plain = WoWTranslate_ExpandShortForms(PreprocessOutgoing(plain))
+        text = plain
         local direct, protected, t = WoWTranslate_CheckOutGlossaryPartial(plain)
         if direct then
             -- every word was a glossary term
             local rest = string.gsub(protected, "http://[%w%.]+/%d+", "")
+            local advert = WoWTranslate_OutAdvert(protected, t)
+            if advert then callback(advert) return end
             if not string.find(rest, "%a") then callback(direct) return end
             text, terms = protected, t
         end
@@ -4584,7 +4571,12 @@ InitializeSettings = function()
     end
     db.incomingFromLang = nil
     db.apiKey = nil
-    db.provider = "custom"
+    -- settings of the translation services version 2 could use
+    for _, name in ipairs({ "provider", "azureApiKey", "azureRegion", "azureEndpoint", "azureFallbackToGoogleFree",
+        "googleApiKey", "openaiApiKey", "openaiEndpoint", "openaiModel", "customApiKey", "customEndpoint",
+        "customAuthHeader", "customAuthScheme", "customRequestTemplate", "customResponsePath" }) do
+        db[name] = nil
+    end
 
     for key, value in pairs(defaults) do
         if db[key] == nil then db[key] = value end
@@ -4608,10 +4600,10 @@ InitializeSettings = function()
 
     -- The cache of 2.3 stored finished lines, now links are kept as placeholders.
     -- Everything without a link is still good.
-    -- Version 8: chat lines in Chinese are looked up again, because the word
+    -- Version 9: chat lines in Chinese are looked up again, because the word
     -- lists were corrected; so are names that are now in the shared dictionary.
     -- Raise the number whenever the lists change much.
-    local LISTS_VERSION = 8
+    local LISTS_VERSION = 9
     local saved = tonumber(db.cacheVersion) or 0
     if saved >= 3 and saved < LISTS_VERSION and (db.incomingToLang or "en") == "en" then
         local old = {}
@@ -4621,6 +4613,9 @@ InitializeSettings = function()
             if (db.cacheVersion == 3 and string.find(key, "|H", 1, true))
                 or (not isName and WoWTranslate_GlossaryLooksChinese(key))
                 or (isName and (WoWTranslate_SharedLookup(key) or translation == "Zenium"
+                    or (string.sub(key, 1, 9) == "\1wt_name:" and not string.find(key, "^.wt_name:%a+:")
+                        and (WoWTranslate_NameWithoutServer(string.sub(key, 10))
+                            or WoWTranslate_NameFromServer(string.sub(key, 10), translation) ~= translation))
                     or string.find(tostring(translation), "\226\153\170", 1, true))) then
                 table.insert(old, key)
             end
@@ -4685,6 +4680,10 @@ local function HookHyperlinkShow()
                 local sent = WoWTranslate_API.Translate(playerName,
                     function(translation, err)
                         local frame = capturedFrame or DEFAULT_CHAT_FRAME
+                        if translation or err == "empty answer" then
+                            translation = WoWTranslate_NameFromServer(playerName, translation)
+                            if translation then translation = WoWTranslate_NameWithSound(playerName, translation) end
+                        end
                         if translation and translation ~= "" and translation ~= playerName then
                             frame:AddMessage("|cFF00CCFF[WT]|r: " .. playerName .. " = " .. translation)
                         elseif err then

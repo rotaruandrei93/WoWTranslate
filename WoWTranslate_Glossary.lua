@@ -17,10 +17,8 @@
 --   * filler particles (了 吧 啊 ...) and full-width punctuation left between
 --     terms are cleaned up, so a lone "了" never reaches the translator
 --
--- NOT ported yet from WoWGlossary.scala (they need a UTF-8 aware matcher because
--- Lua 5.0 patterns work on bytes): the number/time/price rules -- "晚八点" ->
--- "8 pm", "两千五" -> "2.5k gold", "缺一个坦" -> "need 1 tank", "每周三" ->
--- "every Wed", durations and role lists. Those parts still go to the translator.
+-- Numbers, times, prices and group places ("晚八点", "两千五", "缺一个坦") are
+-- rewritten before this, in WoWTranslate_Numbers.lua.
 --
 -- Lua 5.0 (WoW 1.12): no # operator, no string.gmatch, no utf8 library.
 

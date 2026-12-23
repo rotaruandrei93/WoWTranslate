@@ -1,7 +1,7 @@
 ## Interface: 11200
 ## Title: WoWTranslate
 ## Notes: Real-time translation for WoW 1.12 via andrew.home.ro (fixed server)
-## Version: 3.3.2
+## Version: 3.4
 ## Author: rotaruandrei93, belthazor, WoWTranslateTeam
 ## SavedVariables: WoWTranslateDB WoWTranslateCache WoWTranslateDict WoWTranslateItemNames WoWTranslateDebugLog
 
@@ -13,11 +13,15 @@ WoWTranslate_Slang.data.lua
 WoWTranslate_Fixes.data.lua
 WoWTranslate_ItemData.lua
 WoWTranslate_ItemNames.lua
+WoWTranslate_Numbers.lua
 WoWTranslate_Glossary.lua
 WoWTranslate_Glossary_Langs.lua
 WoWTranslate_OutGlossary.lua
+WoWTranslate_OutPhrases.lua
 WoWTranslate_Emotes.lua
 WoWTranslate_SharedDict.lua
+WoWTranslate_Pinyin.data.lua
+WoWTranslate_Pinyin.lua
 WoWTranslate_Names.lua
 WoWTranslate_Slang.lua
 WoWTranslate_Fixes.lua

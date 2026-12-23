@@ -75,6 +75,7 @@ local function NT_ShowTranslation(name)
     local cacheKey = "\1wt_name:" .. name
     local cached = WoWTranslate_CacheGet and WoWTranslate_CacheGet(cacheKey)
     if cached then
+        cached = WoWTranslate_NameWithSound(name, cached)
         GameTooltip:AddLine(NT_MARK .. cached, NT_R, NT_G, NT_B)
         GameTooltip:Show()
         if WoWTranslate_API and WoWTranslate_API.TrackCacheHit then
@@ -83,6 +84,13 @@ local function NT_ShowTranslation(name)
         return
     end
 
+    local sound = WoWTranslate_NameWithoutServer(name)
+    if not (WoWTranslate_API and WoWTranslate_API.IsAvailable()) then sound = WoWTranslate_Pinyin(name) end
+    if sound then
+        GameTooltip:AddLine(NT_MARK .. sound, NT_R, NT_G, NT_B)
+        GameTooltip:Show()
+        return
+    end
     if not (WoWTranslate_API and WoWTranslate_API.IsAvailable()) then return end
 
     GameTooltip:AddLine(PENDING_TEXT, 0.6, 0.6, 0.6)
@@ -91,10 +99,15 @@ local function NT_ShowTranslation(name)
 
     local serial = tooltipSerial
     WoWTranslate_API.Translate(WoWTranslate_CleanName(name), function(result, err)
+        if result or err == "empty answer" then
+            result = WoWTranslate_NameFromServer(name, result)
+            if result then WoWTranslate_CacheSave(cacheKey, result) end
+        else
+            result = WoWTranslate_Pinyin(name)      -- no server right now
+        end
         if not result then return end
-        WoWTranslate_CacheSave(cacheKey, result)
         if serial == tooltipSerial and GameTooltip:IsVisible() then
-            NT_AddOrUpdateLine(NT_MARK .. result)
+            NT_AddOrUpdateLine(NT_MARK .. WoWTranslate_NameWithSound(name, result))
         end
     end)
 end

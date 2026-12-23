@@ -1,135 +1,96 @@
-# Fixed server build
+<p align="center">
+  <a href="https://github.com/rotaruandrei93/WoWTranslate/releases/latest"><img src="https://img.shields.io/github/v/release/rotaruandrei93/WoWTranslate?label=Download&style=for-the-badge&color=d4a017" alt="Download the latest version"></a>
+  <img src="https://img.shields.io/badge/WoW-1.12%20Vanilla-8b5a2b?style=for-the-badge" alt="For WoW 1.12">
+</p>
 
-This build only talks to `http://andrew.home.ro:5000/translate` (LibreTranslate, plain HTTP).
-The server cannot be changed in game: the provider and key commands are disabled and there is no fallback.
-It needs the `WoWTranslate.dll` shipped with it. That DLL only speaks LibreTranslate: no Azure, Google or OpenAI, no API keys, no settings file and no log file. It sends chat text to the address the addon gives it and nowhere else.
-Its source is in `dll/`; `dll/build.sh` builds it with MinGW-w64. It uses [MinHook](https://github.com/TsudaKageyu/minhook) (licence in `dll/minhook/`).
+<h1 align="center">WoWTranslate</h1>
+<h3 align="center">Read and write Chinese chat in World of Warcraft 1.12, without leaving the game.</h3>
 
-# WoWTranslate
+<p align="center">
+  <img src="docs/images/recent.png" alt="The Recent Lines page: what they wrote, what you saw" width="85%">
+</p>
+<p align="center"><sub>The pictures here are drawn from the addon's window code, not taken in the game: small details differ.</sub></p>
 
-**WoWTranslate** is a lightweight World of Warcraft addon that provides automatic chat translation directly inside the game.
+## In 10 seconds
 
-It is designed to make communication easier in multilingual guilds, parties, and communities by translating chat messages without requiring users to manually copy and paste text into an external translator.
+- **Foreign chat becomes English** as it arrives: Chinese, Japanese, Korean and Russian. Item links keep working.
+- **It knows the game.** Thousands of Chinese WoW terms, item names, boss names, group adverts, enchant price lists, times and prices.
+- **You can answer.** Type English, and Chinese players read Chinese (off until you turn it on).
+- **You can teach it.** Click a bad translation and write a better one.
+- **Nothing to set up.** No account, no key, no server of your own.
 
-## Features
+## Install in 3 steps
 
-* 🌐 Automatic chat translation
-* 💬 Translate supported in-game chat messages
-* ⚡ Lightweight and unobtrusive
-* 🔄 Translation directly within the WoW chat interface
-* 🧩 Simple installation
-* 🚫 No self-hosted server required
-* 🔌 Uses a native DLL to communicate with the translation service
+1. **Download** the latest `WoWTranslate-vX.Y.Z.zip` from the **[Releases page](https://github.com/rotaruandrei93/WoWTranslate/releases/latest)**, *not* "Source code".
+2. **Close the game and unzip** it into your WoW folder, the one with `WoW.exe`. You get `WoWTranslate.dll` next to `WoW.exe` and the addon in `Interface/AddOns/WoWTranslate`.
+3. **Add the line** `WoWTranslate.dll` to `dlls.txt` in the same folder (only once) and start the game with [VanillaFixes](https://github.com/hannesmann/vanillafixes).
 
-## Installation
+> [!TIP]
+> **Updating?** Unzip over the old version, with the game closed. Your settings and corrections stay.
 
-1. Download the latest `WoWTranslate-vX.Y.Z.zip` from the [Releases page](https://github.com/rotaruandrei93/WoWTranslate/releases/latest), *not* "Source code".
-2. Close the game and unzip it into your WoW folder, the one with `WoW.exe`. You get `WoWTranslate.dll` next to `WoW.exe` and the addon in `Interface/AddOns/WoWTranslate`.
-3. Add the line `WoWTranslate.dll` to `dlls.txt` in the same folder (needed once) and start the game with [VanillaFixes](https://github.com/hannesmann/vanillafixes).
+> [!WARNING]
+> Use only the `WoWTranslate.dll` from the same zip. The DLL of version 2 and those of other forks do not work with this addon.
 
-## New in 3.0
+## Using it
 
-Merged from the WoWTranslate fork by belthazor / WoWTranslateTeam, still on the fixed server above:
+Type `/wt show` or right-click the minimap button. Changes apply at once.
 
-- **More languages at once**: Chinese, Japanese, Korean and Russian are recognised by their script (tick them in `/wt show`). Korean and Spanish have their own glossaries.
-- **700+ more Chinese terms and 5,800 item names**; your own glossary entries win where both have one. Party shorthand such as `38=2`, `XY+1` and `10人` is understood.
-- **English item names in links**, including items your client has not seen yet.
-- **Two display modes** (`/wt replace on|off`): replace the original line, or add the translation below it.
-- **Corrected translations (3.2, 3.3)**: terms, prices, enchants, evening times and raid adverts fixed from real World chat. Add your own to `WoWTranslate_GlossaryFixes.lua` (words) or `WoWTranslate_SharedDict.lua` (whole lines and names).
-- **New settings window (3.1)** in the look of BoW-EPGP: `/wt show`, or right-click the minimap button. Changes apply at once. It has a live chat preview, a list of recent lines you can correct with a click, your own words, and a server test.
-- **Rules per channel** (`/wt chan`), including world and custom channels.
-- **Corrections**: `/wt recent`, then `/wt fix <number> <English>`; `/wt dict` lists them.
-- **Optional, off by default**: translation of sender names, guild names, nameplates and the group finder.
-- **Fewer requests**: identical messages share one request, bursts are queued, results are cached, and after repeated failures the addon pauses (15 s, up to 2 min) and shows the originals.
-- **Outgoing glossary**: WoW terms you type in English are sent with the usual Chinese term.
-- **For other addons**: `WoWTranslate_ResolveOrQueue`, `WoWTranslate_LookupSync`, `WoWTranslate_PrepareOutgoing`.
+| Page | What it is for |
+|---|---|
+| Incoming, Outgoing | Which chats are translated, and from or to which language |
+| Channels | Rules for World and other custom channels |
+| Chat Lines | Replace the original line, or add the translation below it; colours |
+| Names | Player names, guild names, nameplates (all off by default) |
+| Recent Lines, My Words | Correct translations and add your own words |
+| Status | Is the server reachable? With a test button |
 
-Use only the `WoWTranslate.dll` that belongs to this build. The DLL of the other fork talks to Google and does not work with it.
-If the addon cannot set the fixed server in the DLL, it sends nothing.
+<p align="center">
+  <img src="docs/images/look.png" alt="The Chat Lines page with its preview" width="49%">
+  <img src="docs/images/outgoing.png" alt="The Outgoing page" width="49%">
+</p>
 
-## Glossary, phrase fixes and auto-detect
+Handy commands:
 
-These come from the wrynnpost Discord bot, so in-game and Discord translations behave the same.
+| Command | |
+|---|---|
+| `/wt recent`, then `/wt fix 3 let's go` | Correct line 3 of the recent lines |
+| `/wt fix hola chicos = hey guys` | Always translate a phrase this way (`/wt unfix` removes it) |
+| `/wt skip SomeName` | Never translate this |
+| `/wt auto on` | Also translate Spanish, German and other languages |
+| `/wt replace off` | Keep the original line, add the translation below |
 
-- **Glossary** (`WoWTranslate_GlossaryData.lua`, 3,200+ Chinese WoW terms): known terms are taken from the glossary and the rest of the sentence goes to the translator.
-- **WoW names** (`WoWTranslate_Names*.lua`): zones, dungeons, raids and bosses ("Gilneas", "Ventormenta") are kept out of the translator.
-- **Phrase fixes** (`WoWTranslate_Fixes*.lua`): short greetings the translator gets wrong ("Ola", "buenos diasss", "jajaja"). Add your own with `/wt fix hola chicos = hey guys`, remove with `/wt unfix hola chicos`, and `/wt skip SomeName` to never translate a name.
-- **Auto-detect** (`/wt auto on`, off by default): also translates non-Chinese foreign chat. Already-English text, chat slang ("gg wp", "lfg tank"), single unknown words and your own messages are left alone. The source language is sent to the provider as `auto`.
+**Names**: Shift+right-click a name in chat to translate it. A name with no sensible translation is shown as it is pronounced: 萱萱 is "Xuanxuan".
 
-The data files are generated from the bot's Scala sources:
-`python3 tools/sync_from_wrynnpost.py <folder with the .scala files> .`
-Tests (need a Lua 5.0 interpreter, the version WoW 1.12 uses): `lua tests/modules_test.lua`, `lua tests/pipeline_test.lua` and `lua tests/window_test.lua`.
+## What is sent where
 
-## Requirements
+The addon translates what it can by itself. The rest of the text goes to one LibreTranslate server, `http://andrew.home.ro:5000`, over **plain HTTP (not encrypted)**. There is no other service and no fallback, and the server cannot be changed in the game. Do not translate anything private.
 
-* A compatible **World of Warcraft 1.12.1 / Vanilla-based client**
-* The WoWTranslate addon
-* `wowtranslate.dll`
-* A `dlls.txt` file containing:
-
-```text
-wowtranslate.dll
-```
-
-## How It Works
-
-WoWTranslate consists of a standard WoW addon combined with a native DLL.
-
-The addon handles the in-game interface and chat integration, while the DLL provides the functionality required to communicate with the translation service.
-
-This approach allows WoWTranslate to provide automatic translation without requiring users to run their own server or additional external software.
-
-## Translation Service
-
-WoWTranslate uses an external translation service to process chat messages.
-
-The translation backend may change between releases depending on availability, API limits, and compatibility. Users do not need to host or maintain their own translation server.
-
-## Privacy
-
-Messages submitted for translation are sent to the external translation service used by WoWTranslate.
-
-Avoid using the addon to translate sensitive or private information that you would not want to send to a third-party service.
+The DLL sends text only to the address the addon gives it. It has no keys, no settings file and no log file. Its source is in [`dll/`](dll).
 
 ## Troubleshooting
 
-### Translations are not working
+**Nothing is translated**
+1. `/wt show`: is *Incoming Chat* on, and is that chat ticked under *Incoming* or *Channels*?
+2. Open *Status* and press *Test the Server*. "No answer" or "Paused" means the server cannot be reached right now: you see the original lines, and the addon tries again by itself.
 
-Make sure:
+**"DLL not loaded"**
+- `WoWTranslate.dll` must be next to `WoW.exe`, not in the AddOns folder.
+- `dlls.txt` must have the line `WoWTranslate.dll`, and the game must be started with VanillaFixes.
+- Some virus scanners remove unknown DLLs: look in the quarantine.
 
-1. The `WoWTranslate` folder is inside `Interface/AddOns`.
-2. `wowtranslate.dll` is in the **main WoW game directory**, not the AddOns folder.
-3. `dlls.txt` contains exactly:
+**Something else?** [Open an issue](https://github.com/rotaruandrei93/WoWTranslate/issues) with the version (`/wt show`, top left), the original line and what you saw.
 
-```text
-wowtranslate.dll
-```
+<details>
+<summary><b>For developers</b></summary>
 
-4. The WoWTranslate addon is enabled in the AddOns menu.
-5. You are using a compatible WoW client.
+- Work happens on `dev`. A push to `main`, or *Run workflow* on the Release action, tests, tags and publishes the version in `WoWTranslate.toc`; it needs a section in `CHANGELOG.md`.
+- `sh tests/run.sh` runs all tests (Lua 5.1; the game itself uses 5.0). `sh scripts/package.sh` builds the zip. `dll/build.sh` builds the DLL with MinGW-w64.
+- **Words**: Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `WoWTranslate.lua`, so that saved answers are looked up again.
+- **Generated, do not edit**: `WoWTranslate_GlossaryData.lua`, `WoWTranslate_Names*.lua` and `WoWTranslate_Fixes*.lua` (`tools/sync_from_wrynnpost.py`, from the wrynnpost Discord bot), `WoWTranslate_Pinyin.data.lua` (`tools/make_pinyin.py`).
+- **For other addons**: `WoWTranslate_ResolveOrQueue`, `WoWTranslate_LookupSync`, `WoWTranslate_PrepareOutgoing`.
 
-### DLL is not loading
+</details>
 
-Check that the DLL filename is exactly:
+## Credits and licence
 
-```text
-wowtranslate.dll
-```
-
-and that `dlls.txt` references the same filename.
-
-## Contributing
-
-Bug reports, suggestions, and contributions are welcome.
-
-When reporting an issue, please include:
-
-* WoW client/server version
-* WoWTranslate version
-* Steps to reproduce the issue
-* Any error messages or screenshots
-* Relevant information from the game or DLL logs
-
-## License
-
-See the [`LICENSE`](LICENSE) file. Version 3.0 contains code and data from [sanjaygbhat/wow-translate](https://github.com/sanjaygbhat/wow-translate) (MIT) and its fork [mycoursehqazsedc00-boop/WoWTranslate](https://github.com/mycoursehqazsedc00-boop/WoWTranslate).
+See [`LICENSE`](LICENSE). Contains code and data from [sanjaygbhat/wow-translate](https://github.com/sanjaygbhat/wow-translate) (MIT) and its fork [mycoursehqazsedc00-boop/WoWTranslate](https://github.com/mycoursehqazsedc00-boop/WoWTranslate). The DLL uses [MinHook](https://github.com/TsudaKageyu/minhook) (licence in `dll/minhook/`). Pronunciations come from [pypinyin](https://github.com/mozillazg/python-pinyin) (MIT, `LICENSE-pypinyin.txt`).

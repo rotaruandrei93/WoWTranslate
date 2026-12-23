@@ -9,3 +9,4 @@ dll/ export-ignore
 scripts/ export-ignore
 tests/ export-ignore
 tools/ export-ignore
+docs/ export-ignore

@@ -39,7 +39,6 @@ WoWTranslateOutGlossary["Stratholme"] = "斯坦索姆"
 WoWTranslateOutGlossary["stratholme"] = "斯坦索姆"
 WoWTranslateOutGlossary["Scholomance"] = "通灵学院"
 WoWTranslateOutGlossary["scholomance"] = "通灵学院"
-WoWTranslateOutGlossary["TL"] = "通灵学院"       -- CN Pinyin abbreviation for Scholomance
 WoWTranslateOutGlossary["Blackrock Depths"] = "黑石深渊"
 WoWTranslateOutGlossary["blackrock depths"] = "黑石深渊"
 WoWTranslateOutGlossary["Upper Blackrock Spire"] = "黑石塔上层"
@@ -54,9 +53,6 @@ WoWTranslateOutGlossary["Razorfen Kraul"] = "剃刀沼泽"
 WoWTranslateOutGlossary["Uldaman"] = "奥达曼"
 WoWTranslateOutGlossary["Zul'Farrak"] = "祖尔法拉克"
 WoWTranslateOutGlossary["Maraudon"] = "玛拉顿"
-WoWTranslateOutGlossary["Sunken Temple"] = "TK"
-WoWTranslateOutGlossary["sunken temple"] = "TK"
-WoWTranslateOutGlossary["ST"] = "TK"
 WoWTranslateOutGlossary["Ragefire Chasm"] = "怒焰裂谷"
 WoWTranslateOutGlossary["Blackfathom Deeps"] = "黑暗深渊"
 
@@ -126,12 +122,10 @@ WoWTranslateOutGlossary["Darnassus"] = "达纳苏斯"
 -- ============================================================================
 WoWTranslateOutGlossary["LFG"] = "求组"
 WoWTranslateOutGlossary["lfg"] = "求组"
-WoWTranslateOutGlossary["LF1M"] = "4=1"
-WoWTranslateOutGlossary["lf1m"] = "4=1"
+WoWTranslateOutGlossary["LF1M"] = "缺1"
+WoWTranslateOutGlossary["lf1m"] = "缺1"
 WoWTranslateOutGlossary["PST"] = "私聊"
 WoWTranslateOutGlossary["pst"] = "私聊"
-WoWTranslateOutGlossary["INV"] = "邀请"
-WoWTranslateOutGlossary["inv"] = "邀请"
 WoWTranslateOutGlossary["AFK"] = "暂离"
 WoWTranslateOutGlossary["afk"] = "暂离"
 WoWTranslateOutGlossary["BRB"] = "马上回来"
@@ -187,24 +181,20 @@ WoWTranslateOutGlossary["Master Looter"] = "队长分配"
 WoWTranslateOutGlossary["master looter"] = "队长分配"
 WoWTranslateOutGlossary["Disenchant"] = "分解"
 WoWTranslateOutGlossary["disenchant"] = "分解"
-WoWTranslateOutGlossary["Progression"] = "开荒"
-WoWTranslateOutGlossary["progression"] = "开荒"
 WoWTranslateOutGlossary["Farm run"] = "农团"
 WoWTranslateOutGlossary["farm run"] = "农团"
 WoWTranslateOutGlossary["Wipe"] = "团灭"
 WoWTranslateOutGlossary["wipe"] = "团灭"
 WoWTranslateOutGlossary["Pull"] = "拉怪"
 WoWTranslateOutGlossary["pull"] = "拉怪"
-WoWTranslateOutGlossary["Summon"] = "拉人"
-WoWTranslateOutGlossary["summon"] = "拉人"
 WoWTranslateOutGlossary["Portal"] = "传送门"
 WoWTranslateOutGlossary["portal"] = "传送门"
 WoWTranslateOutGlossary["World buffs"] = "世界BUFF"
 WoWTranslateOutGlossary["world buffs"] = "世界BUFF"
 WoWTranslateOutGlossary["Bloodlust"] = "嗜血"
 WoWTranslateOutGlossary["bloodlust"] = "嗜血"
-WoWTranslateOutGlossary["Heroism"] = "英雄气概"
-WoWTranslateOutGlossary["heroism"] = "英雄气概"
+WoWTranslateOutGlossary["Heroism"] = "英雄主义"
+WoWTranslateOutGlossary["heroism"] = "英雄主义"
 WoWTranslateOutGlossary["Battle Rez"] = "战斗复活"
 WoWTranslateOutGlossary["battle rez"] = "战斗复活"
 WoWTranslateOutGlossary["Soulstone"] = "灵魂石"
@@ -225,10 +215,6 @@ WoWTranslateOutGlossary["Sheep"] = "变羊"
 WoWTranslateOutGlossary["sheep"] = "变羊"
 WoWTranslateOutGlossary["Banish"] = "放逐"
 WoWTranslateOutGlossary["banish"] = "放逐"
-WoWTranslateOutGlossary["Fear"] = "恐惧"
-WoWTranslateOutGlossary["fear"] = "恐惧"
-WoWTranslateOutGlossary["Sap"] = "闷棍"
-WoWTranslateOutGlossary["sap"] = "闷棍"
 WoWTranslateOutGlossary["Vanish"] = "消失"
 WoWTranslateOutGlossary["vanish"] = "消失"
 WoWTranslateOutGlossary["Feign Death"] = "假死"
@@ -251,8 +237,6 @@ WoWTranslateOutGlossary["Stack up"] = "集合重合"
 WoWTranslateOutGlossary["stack up"] = "集合重合"
 WoWTranslateOutGlossary["Stop DPS"] = "停手"
 WoWTranslateOutGlossary["stop dps"] = "停手"
-WoWTranslateOutGlossary["Full DPS"] = "全力输出"
-WoWTranslateOutGlossary["full dps"] = "全力输出"
 WoWTranslateOutGlossary["Watch your aggro"] = "注意仇恨"
 WoWTranslateOutGlossary["watch your aggro"] = "注意仇恨"
 WoWTranslateOutGlossary["Out of fire"] = "别踩火"
@@ -275,17 +259,14 @@ WoWTranslateOutGlossary["Mana"] = "蓝"
 
 -- Aggro / pull extras (Pull/pull → 拉怪 already in glossary)
 WoWTranslateOutGlossary["accidental pull"] = "引怪"
-WoWTranslateOutGlossary["ADD"] = "引怪"
 
 -- Resurrection
 WoWTranslateOutGlossary["Res me"] = "救我"
 WoWTranslateOutGlossary["res me"] = "救我"
-WoWTranslateOutGlossary["get up"] = "起来"
-WoWTranslateOutGlossary["Get up"] = "起来"
 
 -- Ninja looting (毛 = ninja/greedy)
-WoWTranslateOutGlossary["ninja looter"] = "毛人"
-WoWTranslateOutGlossary["Ninja looter"] = "毛人"
+WoWTranslateOutGlossary["ninja looter"] = "黑装备的"
+WoWTranslateOutGlossary["Ninja looter"] = "黑装备的"
 WoWTranslateOutGlossary["ninja"] = "毛"
 WoWTranslateOutGlossary["Ninja"] = "毛"
 
@@ -312,8 +293,8 @@ WoWTranslateOutGlossary["dm"] = "死矿"
 -- ============================================================================
 -- TURTLEWOW CUSTOM CONTENT
 -- ============================================================================
-WoWTranslateOutGlossary["Frostmane Hollow"] = "霜鬃洞穴"
-WoWTranslateOutGlossary["frostmane hollow"] = "霜鬃洞穴"
+WoWTranslateOutGlossary["Frostmane Hollow"] = "霜鬃谷"
+WoWTranslateOutGlossary["frostmane hollow"] = "霜鬃谷"
 WoWTranslateOutGlossary["Wind Horn Canyon"] = "风角峡谷"
 WoWTranslateOutGlossary["wind horn canyon"] = "风角峡谷"
 WoWTranslateOutGlossary["Crescent Grove"] = "新月"
@@ -343,18 +324,18 @@ WoWTranslateOutGlossary["kara upper"] = "卡上"
 -- ============================================================================
 -- GROUP FINDER: SIZE AND ROLE VARIANTS
 -- ============================================================================
-WoWTranslateOutGlossary["LF2M"] = "3=2"
-WoWTranslateOutGlossary["lf2m"] = "3=2"
-WoWTranslateOutGlossary["LF3M"] = "2=3"
-WoWTranslateOutGlossary["lf3m"] = "2=3"
-WoWTranslateOutGlossary["LF4M"] = "1=4"
-WoWTranslateOutGlossary["lf4m"] = "1=4"
-WoWTranslateOutGlossary["LF1M Tank"] = "4=1坦克"
-WoWTranslateOutGlossary["lf1m tank"] = "4=1坦克"
-WoWTranslateOutGlossary["LF1M Healer"] = "4=1奶妈"
-WoWTranslateOutGlossary["lf1m healer"] = "4=1奶妈"
-WoWTranslateOutGlossary["LF1M DPS"] = "4=1输出"
-WoWTranslateOutGlossary["lf1m dps"] = "4=1输出"
+WoWTranslateOutGlossary["LF2M"] = "缺2"
+WoWTranslateOutGlossary["lf2m"] = "缺2"
+WoWTranslateOutGlossary["LF3M"] = "缺3"
+WoWTranslateOutGlossary["lf3m"] = "缺3"
+WoWTranslateOutGlossary["LF4M"] = "缺4"
+WoWTranslateOutGlossary["lf4m"] = "缺4"
+WoWTranslateOutGlossary["LF1M Tank"] = "缺1坦克"
+WoWTranslateOutGlossary["lf1m tank"] = "缺1坦克"
+WoWTranslateOutGlossary["LF1M Healer"] = "缺1奶妈"
+WoWTranslateOutGlossary["lf1m healer"] = "缺1奶妈"
+WoWTranslateOutGlossary["LF1M DPS"] = "缺1输出"
+WoWTranslateOutGlossary["lf1m dps"] = "缺1输出"
 
 -- ============================================================================
 -- FACTIONS
@@ -371,8 +352,8 @@ WoWTranslateOutGlossary["Blessing of Protection"] = "保护祝福"
 WoWTranslateOutGlossary["blessing of protection"] = "保护祝福"
 WoWTranslateOutGlossary["Blessing of Salvation"] = "拯救祝福"
 WoWTranslateOutGlossary["blessing of salvation"] = "拯救祝福"
-WoWTranslateOutGlossary["Blessing of Wisdom"] = "智力祝福"
-WoWTranslateOutGlossary["blessing of wisdom"] = "智力祝福"
+WoWTranslateOutGlossary["Blessing of Wisdom"] = "智慧祝福"
+WoWTranslateOutGlossary["blessing of wisdom"] = "智慧祝福"
 WoWTranslateOutGlossary["Blessing of Might"] = "力量祝福"
 WoWTranslateOutGlossary["blessing of might"] = "力量祝福"
 WoWTranslateOutGlossary["Blessing of Light"] = "光明祝福"
@@ -408,10 +389,8 @@ WoWTranslateOutGlossary["relog"] = "重登"
 WoWTranslateOutGlossary["Relog"] = "重登"
 WoWTranslateOutGlossary["opener"] = "起手"
 WoWTranslateOutGlossary["Opener"] = "起手"
-WoWTranslateOutGlossary["in combat"] = "进战斗"
 WoWTranslateOutGlossary["out of combat"] = "脱战"
 WoWTranslateOutGlossary["ganking"] = "打野"
-WoWTranslateOutGlossary["camping"] = "蹲点"
 WoWTranslateOutGlossary["addon"] = "插件"
 WoWTranslateOutGlossary["Addon"] = "插件"
 WoWTranslateOutGlossary["Blasted Lands"] = "诅咒之地"
@@ -472,8 +451,8 @@ WoWTranslateOutGlossary["Bear Druid"] = "熊德"
 WoWTranslateOutGlossary["bear druid"] = "熊德"
 WoWTranslateOutGlossary["Cat Druid"] = "猫德"
 WoWTranslateOutGlossary["cat druid"] = "猫德"
-WoWTranslateOutGlossary["Boomkin"] = "枭兽形态"
-WoWTranslateOutGlossary["boomkin"] = "枭兽形态"
+WoWTranslateOutGlossary["Boomkin"] = "鸟德"
+WoWTranslateOutGlossary["boomkin"] = "鸟德"
 WoWTranslateOutGlossary["Assassination Rogue"] = "刺杀贼"
 WoWTranslateOutGlossary["assassination rogue"] = "刺杀贼"
 WoWTranslateOutGlossary["Combat Rogue"] = "战斗贼"
@@ -545,8 +524,8 @@ WoWTranslateOutGlossary["melee dps"] = "近战输出"
 -- ============================================================================
 -- COMBAT CALLOUTS (ADDITIONAL)
 -- ============================================================================
-WoWTranslateOutGlossary["Innervate"] = "唤醒"
-WoWTranslateOutGlossary["innervate"] = "唤醒"
+WoWTranslateOutGlossary["Innervate"] = "激活"
+WoWTranslateOutGlossary["innervate"] = "激活"
 WoWTranslateOutGlossary["Shield Wall"] = "盾墙"
 WoWTranslateOutGlossary["shield wall"] = "盾墙"
 WoWTranslateOutGlossary["Fear Ward"] = "反恐惧"
@@ -565,28 +544,22 @@ WoWTranslateOutGlossary["Cure Poison"] = "解毒"
 WoWTranslateOutGlossary["cure poison"] = "解毒"
 WoWTranslateOutGlossary["Cure Disease"] = "解疾病"
 WoWTranslateOutGlossary["cure disease"] = "解疾病"
-WoWTranslateOutGlossary["Kick"] = "脚踢"
-WoWTranslateOutGlossary["kick"] = "脚踢"
 WoWTranslateOutGlossary["Shield Bash"] = "盾击"
 WoWTranslateOutGlossary["shield bash"] = "盾击"
 WoWTranslateOutGlossary["Pummel"] = "拳击"
 WoWTranslateOutGlossary["pummel"] = "拳击"
 WoWTranslateOutGlossary["Counterspell"] = "反制"
 WoWTranslateOutGlossary["counterspell"] = "反制"
-WoWTranslateOutGlossary["Spread"] = "分散"
-WoWTranslateOutGlossary["spread"] = "分散"
 WoWTranslateOutGlossary["Positioning"] = "站位"
 WoWTranslateOutGlossary["positioning"] = "站位"
-WoWTranslateOutGlossary["Reset"] = "重置"
-WoWTranslateOutGlossary["reset"] = "重置"
 WoWTranslateOutGlossary["Save cooldown"] = "留CD"
 WoWTranslateOutGlossary["save cooldown"] = "留CD"
 WoWTranslateOutGlossary["Pop cooldown"] = "开CD"
 WoWTranslateOutGlossary["pop cooldown"] = "开CD"
 WoWTranslateOutGlossary["Flask of Titans"] = "泰坦合剂"
 WoWTranslateOutGlossary["flask of titans"] = "泰坦合剂"
-WoWTranslateOutGlossary["Flask of Distilled Wisdom"] = "精灵合剂"
-WoWTranslateOutGlossary["flask of distilled wisdom"] = "精灵合剂"
+WoWTranslateOutGlossary["Flask of Distilled Wisdom"] = "精炼智慧合剂"
+WoWTranslateOutGlossary["flask of distilled wisdom"] = "精炼智慧合剂"
 
 -- ============================================================================
 -- LOOT TERMS (ADDITIONAL)
@@ -598,8 +571,6 @@ WoWTranslateOutGlossary["bis"] = "毕业装"
 WoWTranslateOutGlossary["Greed"] = "贪婪"
 WoWTranslateOutGlossary["greed"] = "贪婪"
 WoWTranslateOutGlossary["OS"] = "副天赋"
-WoWTranslateOutGlossary["Reserve"] = "保留"
-WoWTranslateOutGlossary["reserve"] = "保留"
 WoWTranslateOutGlossary["DKP raid"] = "DKP团"
 WoWTranslateOutGlossary["dkp raid"] = "DKP团"
 WoWTranslateOutGlossary["speed clear raid"] = "速刷团"
@@ -623,22 +594,16 @@ WoWTranslateOutGlossary["Armor"] = "护甲"
 WoWTranslateOutGlossary["armor"] = "护甲"
 WoWTranslateOutGlossary["Enchant"] = "附魔"
 WoWTranslateOutGlossary["enchant"] = "附魔"
-WoWTranslateOutGlossary["Gem"] = "宝石"
-WoWTranslateOutGlossary["gem"] = "宝石"
 
 -- ============================================================================
 -- SOCIAL / CHAT (ADDITIONAL)
 -- ============================================================================
 WoWTranslateOutGlossary["guild"] = "公会"
 WoWTranslateOutGlossary["Guild"] = "公会"
-WoWTranslateOutGlossary["party"] = "小队"
-WoWTranslateOutGlossary["Party"] = "小队"
 WoWTranslateOutGlossary["noob"] = "菜鸟"
 WoWTranslateOutGlossary["Noob"] = "菜鸟"
 WoWTranslateOutGlossary["newbie"] = "萌新"
 WoWTranslateOutGlossary["Newbie"] = "萌新"
-WoWTranslateOutGlossary["veteran"] = "老兵"
-WoWTranslateOutGlossary["Veteran"] = "老兵"
 WoWTranslateOutGlossary["queue"] = "排队"
 WoWTranslateOutGlossary["Queue"] = "排队"
 WoWTranslateOutGlossary["whisper me"] = "密我"
@@ -648,14 +613,10 @@ WoWTranslateOutGlossary["Whisper me to join"] = "来的密"
 WoWTranslateOutGlossary["leave raid"] = "退团"
 WoWTranslateOutGlossary["Leave raid"] = "退团"
 WoWTranslateOutGlossary["convert to raid"] = "转团"
-WoWTranslateOutGlossary["faction"] = "阵营"
-WoWTranslateOutGlossary["report"] = "举报"
-WoWTranslateOutGlossary["casual"] = "休闲"
 WoWTranslateOutGlossary["Quest"] = "任务"
 WoWTranslateOutGlossary["quest"] = "任务"
 WoWTranslateOutGlossary["elite mob"] = "精英怪"
 WoWTranslateOutGlossary["trash mob"] = "小怪"
-WoWTranslateOutGlossary["bot"] = "脚本"
 
 -- ============================================================================
 -- GEOGRAPHY (ADDITIONAL)
@@ -704,8 +665,6 @@ WoWTranslateOutGlossary["tanaris"] = "塔纳利斯"
 -- ============================================================================
 WoWTranslateOutGlossary["Rallying Cry of the Dragonslayer"] = "龙头BUFF"
 WoWTranslateOutGlossary["rallying cry"] = "龙头BUFF"
-WoWTranslateOutGlossary["Spirit of Zandalar"] = "心火"
-WoWTranslateOutGlossary["spirit of zandalar"] = "心火"
 WoWTranslateOutGlossary["Songflower"] = "花BUFF"
 WoWTranslateOutGlossary["songflower"] = "花BUFF"
 WoWTranslateOutGlossary["Warchief's Blessing"] = "酋长BUFF"
@@ -734,8 +693,6 @@ WoWTranslateOutGlossary["Night Elf"] = "暗夜精灵"
 WoWTranslateOutGlossary["night elf"] = "暗夜精灵"
 WoWTranslateOutGlossary["Gnome"] = "侏儒"
 WoWTranslateOutGlossary["gnome"] = "侏儒"
-WoWTranslateOutGlossary["Human"] = "人类"
-WoWTranslateOutGlossary["human"] = "人类"
 WoWTranslateOutGlossary["Orc"] = "兽人"
 WoWTranslateOutGlossary["orc"] = "兽人"
 WoWTranslateOutGlossary["Tauren"] = "牛头人"
@@ -776,12 +733,10 @@ WoWTranslateOutGlossary["discord"] = "Discord"
 -- ============================================================================
 WoWTranslateOutGlossary["Dungeon"] = "副本"
 WoWTranslateOutGlossary["dungeon"] = "副本"
-WoWTranslateOutGlossary["Instance"] = "副本"
-WoWTranslateOutGlossary["instance"] = "副本"
 WoWTranslateOutGlossary["Gear"] = "装备"
 WoWTranslateOutGlossary["gear"] = "装备"
-WoWTranslateOutGlossary["LFM"] = "来"
-WoWTranslateOutGlossary["lfm"] = "来"
+WoWTranslateOutGlossary["LFM"] = "来人"
+WoWTranslateOutGlossary["lfm"] = "来人"
 WoWTranslateOutGlossary["Need Water"] = "要水"
 WoWTranslateOutGlossary["need water"] = "要水"
 WoWTranslateOutGlossary["Need Bread"] = "要面包"
@@ -798,12 +753,6 @@ WoWTranslateOutGlossary["Gold Mine"] = "矿"
 WoWTranslateOutGlossary["gold mine"] = "矿"
 WoWTranslateOutGlossary["Blacksmith"] = "铁"
 WoWTranslateOutGlossary["blacksmith"] = "铁"
-WoWTranslateOutGlossary["Lumber Mill"] = "木"
-WoWTranslateOutGlossary["lumber mill"] = "木"
-WoWTranslateOutGlossary["Tunnel"] = "地道"
-WoWTranslateOutGlossary["tunnel"] = "地道"
-WoWTranslateOutGlossary["Ramp"] = "斜坡"
-WoWTranslateOutGlossary["ramp"] = "斜坡"
 
 -- ============================================================================
 -- EVENTS & HOLIDAYS
@@ -820,12 +769,8 @@ WoWTranslateOutGlossary["dmf"]              = "暗月马戏团"
 -- ============================================================================
 WoWTranslateOutGlossary["Can summon"]       = "可拉"
 WoWTranslateOutGlossary["can summon"]       = "可拉"
-WoWTranslateOutGlossary["Click stone"]      = "来石头的来"
-WoWTranslateOutGlossary["click stone"]      = "来石头的来"
 WoWTranslateOutGlossary["At the gate"]      = "到门口"
 WoWTranslateOutGlossary["at the gate"]      = "到门口"
-WoWTranslateOutGlossary["Inv pls"]          = "进组来"
-WoWTranslateOutGlossary["inv pls"]          = "进组来"
 WoWTranslateOutGlossary["Ready?"]           = "来不来？"
 WoWTranslateOutGlossary["ready?"]           = "来不来？"
 
@@ -834,6 +779,56 @@ WoWTranslateOutGlossary["ready?"]           = "来不来？"
 -- ============================================================================
 
 -- First-byte prefix buckets (lowercased ASCII for O(textLen) case-insensitive matching); built once and cached.
+
+-- ============================================================================
+-- MORE TERMS (reviewed for version 3.4)
+-- ============================================================================
+for english, chinese in pairs({
+    ["mainspec"] = "主天赋", ["offspec"] = "副天赋", ["sr"] = "软保留",
+    ["mc"] = "MC", ["bwl"] = "BWL", ["zg"] = "祖格", ["naxx"] = "NAXX", ["ony"] = "黑龙", ["brd"] = "黑石深渊",
+    ["strat"] = "斯坦索姆", ["strat live"] = "斯坦索姆活人区", ["strat ud"] = "斯坦索姆亡灵区", ["scholo"] = "通灵学院",
+    ["zf"] = "祖尔法拉克", ["mara"] = "玛拉顿", ["ulda"] = "奥达曼", ["gnomer"] = "诺莫瑞根", ["rfc"] = "怒焰裂谷",
+    ["sm"] = "血色修道院", ["dme"] = "厄运东", ["dmn"] = "厄运北", ["dmw"] = "厄运西",
+    ["enchanter"] = "附魔师", ["blacksmith"] = "铁匠", ["alchemist"] = "炼金师", ["tailor"] = "裁缝", ["leatherworker"] = "制皮师",
+    ["engineer"] = "工程师", ["jewelcrafter"] = "珠宝师", ["crafter"] = "代工", ["enchanting"] = "附魔", ["jewelcrafting"] = "珠宝",
+    ["black lotus"] = "黑莲花", ["arcanite bar"] = "奥金锭", ["arcane crystal"] = "奥术水晶", ["arcanite transmute"] = "奥金转化",
+    ["your mats"] = "自带材料", ["my mats"] = "我出材料", ["mats"] = "材料", ["tips welcome"] = "随意小费",
+    ["crusader"] = "十字军", ["fiery weapon"] = "灼热武器", ["icy chill"] = "冰寒", ["lifestealing"] = "吸血", ["demonslaying"] = "屠魔",
+    ["rift tear"] = "裂隙之泪", ["spell damage"] = "法术伤害", ["healing power"] = "治疗效果", ["strength"] = "力量",
+    ["agility"] = "敏捷", ["intellect"] = "智力", ["spirit"] = "精神", ["fire resist"] = "火抗", ["frost resist"] = "冰抗",
+    ["nature resist"] = "自然抗", ["shadow resist"] = "暗抗", ["arcane resist"] = "奥抗",
+    ["attunement"] = "开门任务", ["reputation"] = "声望", ["loot"] = "战利品", ["world boss"] = "世界BOSS",
+    ["auction house"] = "拍卖行", ["on ah"] = "在拍卖行", ["on the ah"] = "在拍卖行", ["in the ah"] = "在拍卖行", ["dm me"] = "私聊我", ["per run"] = "一次", ["per stack"] = "一组", ["in rl"] = "现实中", ["irl"] = "现实中",
+    ["sunken temple"] = "神庙", ["spirit of zandalar"] = "祖格BUFF", ["click stone"] = "点石头", ["inv pls"] = "组我", ["mailbox"] = "邮箱", ["flight path"] = "飞行点", ["hearthstone"] = "炉石",
+    ["guild is recruiting"] = "公会收人", ["guild recruiting"] = "公会收人", ["mage"] = "法师", ["warrior"] = "战士",
+    ["summon me"] = "拉我", ["invite me"] = "组我", ["inv me"] = "组我", ["lf summon"] = "求拉", ["wts"] = "出", ["wtb"] = "收",
+    ["boost"] = "带刷", ["last spot"] = "最后一个位置",
+}) do WoWTranslateOutGlossary[english] = chinese end
+
+-- "need 2 dps", "lf 1 healer", "lf tank and healer"
+do
+    local roles = {
+        { "坦克", { "tank", "tanks" } }, { "奶妈", { "healer", "healers", "heal", "heals" } },
+        { "输出", { "dps", "dd", "damage dealer", "damage dealers" } },
+    }
+    for _, lead in ipairs({ "need", "lf", "lfm", "looking for" }) do
+        for _, a in ipairs(roles) do
+            for _, word in ipairs(a[2]) do
+                WoWTranslateOutGlossary[lead .. " " .. word] = "缺" .. a[1]
+                WoWTranslateOutGlossary[lead .. " a " .. word] = "缺" .. a[1]
+                for n = 1, 9 do WoWTranslateOutGlossary[lead .. " " .. n .. " " .. word] = "缺" .. n .. a[1] end
+                for _, b in ipairs(roles) do
+                    if a ~= b then
+                        for _, join in ipairs({ " and ", "/", " / ", " & ", ", " }) do
+                            WoWTranslateOutGlossary[lead .. " " .. word .. join .. b[2][1]] = "缺" .. a[1] .. "和" .. b[1]
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
 local strbyte  = string.byte
 local strsub   = string.sub
 local strlen   = string.len
@@ -894,7 +889,7 @@ local function BuildOutGlossaryCache()
                 nextByte = (klen > 1) and strbyte(lk, 2) or nil,
                 lastByte = strbyte(lk, klen),
                 rep      = v,
-                reqB     = (klen <= 4),
+                reqB     = true,
             })
         end
     end
@@ -947,10 +942,16 @@ function WoWTranslate_CheckOutGlossaryPartial(text)
                     local endPos = pos + e.keyLen - 1
                     if endPos <= textLen and (not e.nextByte or nextB == e.nextByte) and strbyte(lowerText, endPos) == e.lastByte then
                         local ok = true
-                        if e.reqB and endPos < textLen and isAlphanumeric(strbyte(text, endPos + 1)) then
-                            ok = false
+                        -- whole words only ("enchanter" is not "enchant"); a plural s belongs to the term
+                        if endPos < textLen and isAlphanumeric(e.lastByte) and isAlphanumeric(strbyte(text, endPos + 1)) then
+                            if e.keyLen >= 3 and strbyte(lowerText, endPos + 1) == 115
+                                and not isAlphanumeric(strbyte(text, endPos + 2)) then
+                                endPos = endPos + 1
+                            else
+                                ok = false
+                            end
                         end
-                        if ok and (e.keyLen == 1 or strsub(lowerText, pos, endPos) == e.key) then
+                        if ok and strsub(lowerText, pos, pos + e.keyLen - 1) == e.key then
                             if not candidates then candidates = {} end
                             candCount = candCount + 1
                             candidates[candCount] = {

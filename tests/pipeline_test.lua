@@ -537,6 +537,46 @@ check("received is not WTB", string.find(sentAs("我20收到了"), "WTB", 1, tru
 check("strength of a word", sentAs("5力量"), "5<Strength>")
 check("late at night stays", (WoWTranslate_LookupSync("晚3点", "en")), nil)
 
+-- what Chinese players get to read
+do
+    local savedPrefix = WoWTranslateDB.outgoingPrefixEnabled
+    WoWTranslateDB.outgoingPrefixEnabled = false
+    local asked
+    responder = function(t) asked = t return "服务器 " .. t end
+    local function outgoing(en, want)
+        local got
+        asked = nil
+        WoWTranslate_API.ResetBackoff()
+        WoWTranslate_PrepareOutgoing(en, function(t) got = t end)
+        tick(2)
+        if want then check("out: " .. en, tostring(got) .. (asked and " (server)" or ""), want) end
+        return got, asked
+    end
+    outgoing("inv me pls", "组我")
+    outgoing("hi, can I join your guild?", "你好，我能加入你们公会吗？")
+    outgoing("sorry, my mistake", "不好意思，我的错")
+    outgoing("still lfm", "还缺人")
+    outgoing("still lfm?", "还缺人吗？")
+    outgoing("LF tank and healer for Molten Core", "缺坦克和奶妈 熔火之心")
+    outgoing("lf1m healer then go", "缺1奶妈，走")
+    outgoing("WTB black lotus, pst", "收黑莲花, 私聊")
+    -- terms are whole words only, everyday words are left to the translator
+    local _, sent = outgoing("the enchanted reservation was reported")
+    check("no term inside a word", sent, "the enchanted reservation was reported")
+    _, sent = outgoing("are you free tonight?")
+    check("free is not a price", sent, "are you free tonight?")
+    _, sent = outgoing("back in 2 hr")
+    check("hr is hours", sent, "back in 2 hr")
+    _, sent = outgoing("u r good")
+    check("short forms written out", sent, "you are good")
+    check("plural", (WoWTranslate_CheckOutGlossaryPartial("two warriors")), "two 战士")
+    WoWTranslateDB.outgoingPrefixEnabled = savedPrefix
+    responder = CJK
+end
+known("缺一个坦两个奶", "need 1 tank, 2 healers")
+known("今晚八点半", "tonight 8:30 pm")
+check("old provider settings removed", tostring(WoWTranslateDB.provider) .. tostring(WoWTranslateDB.googleApiKey), "nilnil")
+
 check("no error inside a callback", WoWTranslate_API.GetLastCallbackError(), nil)
 
 print(string.format("%d checks, %d failed", total, failures))
