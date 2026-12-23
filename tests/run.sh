@@ -28,8 +28,4 @@ for t in tests/*_test.lua; do
   echo "$t"
   $LUA "$t" || status=1
 done
-if command -v python3 >/dev/null 2>&1; then
-  echo "tests/server_test.py"
-  python3 -B tests/server_test.py || status=1
-fi
 exit $status

@@ -159,8 +159,7 @@ end
 
 -- Save a translation to cache (keeps the usage counters of an existing entry).
 -- quiet = true: do not list it in the recent-lines buffer (used for reverse pairs).
--- basic: translated while the server's better model was off (see CacheIsBasic)
-function WoWTranslate_CacheSave(text, translation, quiet, basic)
+function WoWTranslate_CacheSave(text, translation, quiet)
     if text and translation and text ~= "" and translation ~= "" then
         if not quiet then Remember(text, translation) end
         local e = WoWTranslateCache[text]
@@ -168,9 +167,8 @@ function WoWTranslate_CacheSave(text, translation, quiet, basic)
         if type(e) == "table" then
             changed = (e[1] ~= translation)
             e[1] = translation
-            e[4] = basic
         else
-            WoWTranslateCache[text] = { translation, 1, Today(), basic }
+            WoWTranslateCache[text] = { translation, 1, Today() }
         end
         if WoWTranslate_InvalidateBurstMemo then
             WoWTranslate_InvalidateBurstMemo(text)
@@ -317,12 +315,6 @@ function WoWTranslate_CacheStats()
         dictEntries = WoWTranslate_DictCount(),
         sharedEntries = WoWTranslate_SharedCount()
     }
-end
-
--- True for a line that is worth asking again once the better model is there.
-function WoWTranslate_CacheIsBasic(text)
-    local e = WoWTranslateCache[text]
-    return type(e) == "table" and e[4] == true
 end
 
 -- Clear the cache (the user dictionary is kept)

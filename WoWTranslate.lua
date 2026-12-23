@@ -446,8 +446,7 @@ local function ReplaceEnchantStats(text)
     return text
 end
 
--- keepNumbers: Chinese numbers stay as they are (the better model reads them)
-local function PreprocessIncoming(text, keepNumbers)
+local function PreprocessIncoming(text)
     if not text then return text end
     text = NormalizeFullWidthASCII(text)
     -- decoration spam: "+++++", "~~~~", "===2"
@@ -462,7 +461,7 @@ local function PreprocessIncoming(text, keepNumbers)
         text = ReplaceSlangNumber(text, "999", "res me", false, true)
         text = ReplaceSlangNumber(text, "11", "yes", true, false)
     end
-    if not keepNumbers then text = WoWTranslate_ChineseNumbers(text) end
+    text = WoWTranslate_ChineseNumbers(text)
     text = ReplaceEnchantStats(text)
     -- 密 alone, or in front of a player name, is "whisper"
     if string.find(text, "^\229\175\134[%. !?]*$") then return "whisper" end
@@ -2862,8 +2861,7 @@ local function ResolveIncomingSyncInternal(rawText, saveGlossaryQuiet, overrideT
         if fixed then return done(fixed, "fix") end
     end
     local cached, found = WoWTranslate_CacheGet(cacheKey)
-    if found and cached and cached ~= ""
-        and not (WoWTranslate_CacheIsBasic(cacheKey) and WoWTranslate_API.HasModel()) then
+    if found and cached and cached ~= "" then
         if WoWTranslate_API.TrackCacheHit then WoWTranslate_API.TrackCacheHit(string.len(rawText)) end
         return answer(cached, "cache")
     end
@@ -2891,7 +2889,6 @@ local function ResolveIncomingSyncInternal(rawText, saveGlossaryQuiet, overrideT
         if ctx.head or ctx.tail then prep = WoWTranslate_GlossaryPrepare(middle) end
         ctx.textToTranslate = prep and prep.tokenText or middle
         ctx.glossary = prep
-        ctx.sentence = PreprocessIncoming(ctx.plainText, true)
     elseif lang == "en" and targetLang == "zh" then
         local exact = WoWTranslate_CheckOutGlossaryExact(plainText)
         if exact then return glossaryAnswer(exact) end
@@ -2964,36 +2961,18 @@ end
 -- should stay (err is nil if it simply needed no translation).
 -- Returns ok, reason like WoWTranslate_API.Translate.
 local function TranslateContext(ctx, callback, priority, scopeId)
-    local answered, basic, byModel = false, nil, false
+    local answered = false
     local function finish(text, err)
         if answered then return end
         answered = true
         if text and text ~= "" then
-            if not byModel and (ctx.head or ctx.tail) then text = WoWTranslate_GlossaryAround(ctx.head, text, ctx.tail) end
-            WoWTranslate_CacheSave(ctx.cacheKey, text, nil, basic)
+            if ctx.head or ctx.tail then text = WoWTranslate_GlossaryAround(ctx.head, text, ctx.tail) end
+            WoWTranslate_CacheSave(ctx.cacheKey, text)
             callback(ReconstructMessage(ctx.segments, text), nil)
         else
             callback(nil, err)
         end
     end
-
-    if ctx.sentence and not ctx.noModel then
-        if WoWTranslate_API.HasModel() then
-            local ok, reason = WoWTranslate_API.TranslateWithModel(ctx.sentence, WoWTranslate_GlossaryWords(ctx.sentence),
-                function(text, err, useOther)
-                    if useOther then
-                        ctx.noModel = true
-                        TranslateContext(ctx, callback, priority, scopeId)
-                        return
-                    end
-                    byModel = true
-                    finish(text, err)
-                end, priority, scopeId)
-            if not ok then finish(nil, reason) end
-            return ok, reason
-        end
-    end
-    if ctx.sentence and not WoWTranslate_API.HasModel() then basic = true end
 
     local ok, reason = WoWTranslate_API.Translate(ctx.textToTranslate, function(translation, err)
         if not translation or translation == "" then finish(nil, err or "empty answer") return end
@@ -4211,7 +4190,7 @@ SlashCmdList["WOWTRANSLATE"] = function(msg)
 
         DEFAULT_CHAT_FRAME:AddMessage("[WoWTranslate] Status:")
         DEFAULT_CHAT_FRAME:AddMessage("  DLL: " .. dllStatus)
-        DEFAULT_CHAT_FRAME:AddMessage("  Server: " .. WoWTranslate_API.GetServer() .. " (" .. (WoWTranslate_API.HasModel() and "better model" or "LibreTranslate") .. ", fixed)")
+        DEFAULT_CHAT_FRAME:AddMessage("  Server: " .. WoWTranslate_API.GetServer() .. " (LibreTranslate, fixed)")
         local problem = WoWTranslate_API.GetLastError()
         if problem and problem ~= "" then
             DEFAULT_CHAT_FRAME:AddMessage("  Last server error: |cFFFF4444" .. tostring(problem) .. "|r")
@@ -4644,10 +4623,10 @@ InitializeSettings = function()
 
     -- The cache of 2.3 stored finished lines, now links are kept as placeholders.
     -- Everything without a link is still good.
-    -- Version 11: chat lines in Chinese are looked up again, because the word
+    -- Version 10: chat lines in Chinese are looked up again, because the word
     -- lists were corrected; so are names that are now in the shared dictionary.
     -- Raise the number whenever the lists change much.
-    local LISTS_VERSION = 11
+    local LISTS_VERSION = 10
     local saved = tonumber(db.cacheVersion) or 0
     if saved >= 3 and saved < LISTS_VERSION and (db.incomingToLang or "en") == "en" then
         local old = {}

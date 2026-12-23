@@ -98,7 +98,6 @@ end
 local requests, answers, configured = {}, {}, {}
 local responder, silent, refuse, httpStatus = nil, false, nil, 200
 local dllLoaded = true
-local modelAnswer, modelAsked = "T(#wt1?)", 0      -- what plain LibreTranslate says
 local function json(s) return '"' .. string.gsub(string.gsub(s, "\\", "\\\\"), '"', '\\"') .. '"' end
 function UnitXP(ns, cmd, a, b, c, d, e, f)
     if ns ~= "WoWTranslate" or not dllLoaded then error("no such function") end
@@ -111,11 +110,6 @@ function UnitXP(ns, cmd, a, b, c, d, e, f)
         return '{"provider":"custom","configured":true,"ready":true,"lastHttpStatus":' .. httpStatus .. '}'
     end
     if cmd == "last_error" then return "" end
-    if cmd == "translate_async" and b == "#wt1?" then
-        modelAsked = modelAsked + 1
-        table.insert(answers, '{"id":' .. json(a) .. ',"translation":' .. json(modelAnswer) .. ',"error":""}')
-        return "ok"
-    end
     if cmd == "translate_async" then
         table.insert(requests, { id = a, text = b, from = c, to = d })
         local text, err = nil, nil
@@ -653,66 +647,6 @@ known("我被控了，快驱散", "I'm crowd-controlled, dispel quickly")
 known("缺一个坦两个奶", "need 1 tank, 2 healers")
 known("今晚八点半", "tonight 8:30 pm")
 check("old provider settings removed", tostring(WoWTranslateDB.provider) .. tostring(WoWTranslateDB.googleApiKey), "nilnil")
-
--- --------------------------------------------- the server's better model
-do
-    local function ask(zh)
-        local got, why = nil, nil
-        WoWTranslate_API.ResetBackoff()
-        while table.getn(requests) > 0 do table.remove(requests) end
-        local now_, status = WoWTranslate_ResolveOrQueue(zh, function(t, e) got, why = t, e end, "HIGH")
-        tick(3)
-        return now_ or got, now_ and status or why
-    end
-    local old = responder
-    local byModel = "#wt1 = The mage\226\128\153s cat sleeps\226\128\148in Orgrimmar."
-    responder = function(t)
-        if string.find(t, "^#wt1\n") then return byModel end
-        return "The cat sleeps at http://gl.wt/1 http://gl.wt/2."
-    end
-    local line = "法师的小猫睡着了在奥格瑞玛"
-    check("model: not there", WoWTranslate_API.HasModel(), false)
-    ask(line)
-    check("model: plain LibreTranslate is asked as before", string.find(requests[1].text, "#wt1", 1, true), nil)
-    check("model: such a line is marked", WoWTranslate_CacheIsBasic(line), true)
-    local before = modelAsked
-    ask("法师的小狗睡着了在奥格瑞玛")
-    check("model: not asked for every line", modelAsked, before)
-    check("model: basic lines stay in use without it", ({ ask(line) })[2], "cache")
-
-    modelAnswer = "#wt1 ok"
-    tick(301)
-    ask("法师的小鸟睡着了在奥格瑞玛")
-    check("model: noticed later", WoWTranslate_API.HasModel(), true)
-    check("model: basic line asked again", (ask(line)), "The mage's cat sleeps - in Orgrimmar.")
-    check("model: one request", table.getn(requests), 1)
-    local sentWords = requests[1].text
-    check("model: whole sentence", string.find(sentWords, "#wt1\n" .. line .. "\n", 1, true), 1)
-    has("model: with the words", sentWords .. "\n", "\n奥格瑞玛=Orgrimmar\n")
-    check("model: no tokens", string.find(sentWords, "gl.wt", 1, true), nil)
-    check("model: no longer basic", WoWTranslate_CacheIsBasic(line), false)
-    check("model: remembered", ({ ask(line) })[2], "cache")
-
-    byModel = "#wt1 = Too few people, see http://ph.wt/1 tomorrow"
-    local link = "|cffa335ee|Hitem:19019:0:0:0|h[Thunderfury]|h|r"
-    has("model: item link back in place", ask("小猫今晚睡着了明天看" .. link), "see |cffa335ee|Hitem:19019:0:0:0|h[Thunderfury")
-    byModel = "#wt1 = whole answer"
-    check("model: known clauses are not added twice", (ask("谢谢，小猫睡着了，密我")), "whole answer")
-    ask("小猫才三十五级呢真的")
-    has("model: Chinese numbers left alone", requests[1].text, "三十五级")
-
-    byModel = "#wt1 no"
-    has("model: a line it cannot do goes the old way", ask("法师的小鱼睡着了在奥格瑞玛"), "The cat sleeps")
-    check("model: two requests for it", table.getn(requests), 2)
-    check("model: still on", WoWTranslate_API.HasModel(), true)
-    check("model: and not marked", WoWTranslate_CacheIsBasic("法师的小鱼睡着了在奥格瑞玛"), false)
-
-    modelAnswer, byModel = "#wt1 off", "#wt1 off"
-    has("model: switched off in between", ask("法师的小羊睡着了在奥格瑞玛"), "The cat sleeps")
-    check("model: noticed", WoWTranslate_API.HasModel(), false)
-    check("model: marked for later", WoWTranslate_CacheIsBasic("法师的小羊睡着了在奥格瑞玛"), true)
-    responder = old
-end
 
 check("no error inside a callback", WoWTranslate_API.GetLastCallbackError(), nil)
 

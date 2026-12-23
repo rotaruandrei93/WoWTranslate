@@ -698,7 +698,6 @@ do
     p.test = Button(16, "Test the Server", 124, function()
         result:SetText("|cFF9E9EA3Asking the server...|r")
         local start = GetTime()
-        WoWTranslate_API.HasModel(true)
         local function Failed(why)
             result:SetText("|cFFFF7070No answer: " .. tostring(why or "unknown") .. "|r")
         end
@@ -734,7 +733,6 @@ do
         local server = API.GetServer()
         if state == "refused" then server = "|cFFFF7070The DLL does not accept|r " .. server
         elseif state == "paused" then server = "|cFFFFC050Paused for " .. math.ceil(left or 0) .. " s|r  " .. server end
-        if state == "ok" and API.HasModel() then server = server .. "  |cFF7FE08Awith the better model|r" end
         rows.server:SetText(server)
         local problem = API.GetLastError()
         rows.error:SetText(problem and problem ~= "" and ("|cFFFF7070" .. tostring(problem) .. "|r") or "None")

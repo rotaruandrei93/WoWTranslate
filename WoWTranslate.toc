@@ -1,7 +1,7 @@
 ## Interface: 11200
 ## Title: WoWTranslate
 ## Notes: Real-time translation for WoW 1.12 via andrew.home.ro (fixed server)
-## Version: 3.6
+## Version: 3.5
 ## Author: rotaruandrei93, belthazor, WoWTranslateTeam
 ## SavedVariables: WoWTranslateDB WoWTranslateCache WoWTranslateDict WoWTranslateItemNames WoWTranslateDebugLog
 
