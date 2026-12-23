@@ -9,6 +9,8 @@
 --   * the same text asked for twice while the first is still running is sent once
 --   * at most MAX_ACTIVE requests run at a time; the rest wait in line
 --   * after repeated failures requests pause for a while (GetRateLimitInfo)
+--   * the server may have a better model for Chinese (server/wt_server.py). It is
+--     asked once; until it says yes, and whenever it is off, nothing changes
 
 WoWTranslate_API = {}
 local API = WoWTranslate_API
@@ -420,6 +422,59 @@ function API.TranslateOutgoing(text, callback)
 end
 
 -- ============================================================================
+-- THE BETTER MODEL (see server/wt_server.py for the format)
+-- ============================================================================
+local MARK = "#wt1"
+local MODEL_CHECK_INTERVAL = 300     -- seconds until a server without it is asked again
+local hasModel, modelAsking = false, false
+local modelChecked = nil
+
+-- Does the server have the model? Answers from what is known and, when that is
+-- old, asks in the background. `now` asks in any case.
+function API.HasModel(now)
+    if hasModel and not now then return true end
+    if modelAsking or not API.IsAvailable() or API.GetRateLimitInfo() then return hasModel end
+    if not now and modelChecked and GetTime() - modelChecked < MODEL_CHECK_INTERVAL then return hasModel end
+    modelAsking, modelChecked = true, GetTime()
+    requestCounter = requestCounter + 1
+    local ok = Submit({
+        id = "model_" .. tostring(requestCounter), text = MARK .. "?", from = "zh", to = "en",
+        priority = "NORMAL", timestamp = GetTime(),
+        callbacks = { function(answer)
+            modelAsking = false
+            -- plain LibreTranslate "translates" the question, so only this counts
+            hasModel = answer == MARK .. " ok"
+        end },
+    })
+    if not ok then modelAsking = false end
+    return hasModel
+end
+
+-- Chinese to English with the model: the whole sentence, and the addon's words
+-- in it as { chinese, english }. callback(text, err, useOther): useOther is true
+-- when the model cannot do this line and it should be sent the usual way.
+function API.TranslateWithModel(sentence, words, callback, priority, scopeId)
+    local lines = { MARK, (string.gsub(sentence, "[\r\n]+", " ")) }
+    for i = 1, table.getn(words) do table.insert(lines, words[i][1] .. "=" .. words[i][2]) end
+    return API.Translate(table.concat(lines, "\n"), function(answer, err)
+        if not answer then callback(nil, err) return end
+        local _, _, text = string.find(answer, "^" .. MARK .. " = (.+)$")
+        if text then
+            -- signs the game's font may lack
+            text = string.gsub(text, "%s*\226\128\148%s*", " - ")
+            text = string.gsub(text, "\226\128[\152\153]", "'")
+            text = string.gsub(text, "\226\128[\156\157]", '"')
+            text = string.gsub(text, "\226\128\166", "...")
+            callback(text)
+            return
+        end
+        -- "no" is about this line only; anything else: the model is gone
+        if answer ~= MARK .. " no" then hasModel, modelChecked = false, GetTime() end
+        callback(nil, nil, true)
+    end, "zh", priority, scopeId)
+end
+
+-- ============================================================================
 -- POLLING
 -- ============================================================================
 local CONTRACTIONS = { t = true, s = true, re = true, ve = true, ll = true, d = true, m = true }
@@ -550,6 +605,7 @@ end
 -- /wt reset: give up on everything that is running and set the server again.
 function API.ClearPending()
     serverConfigured = false
+    hasModel, modelAsking, modelChecked = false, false, nil
     FailAll("Cleared by reset")
     API.StopPolling()
 end

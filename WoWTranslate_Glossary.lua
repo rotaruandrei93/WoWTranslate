@@ -394,7 +394,7 @@ function WoWTranslate_GlossarySplit(text)
     local p = 1
     for _, hit in ipairs(found) do
         if hit[1] > p then addRaw(out, string.sub(text, p, hit[1] - 1), p > 1) end
-        table.insert(out, { kind = "term", text = hit[3], weak = hit[4] })
+        table.insert(out, { kind = "term", text = hit[3], weak = hit[4], source = string.sub(text, hit[1], hit[2]) })
         p = hit[2] + 1
     end
     if p <= len then addRaw(out, string.sub(text, p), false) end
@@ -563,6 +563,19 @@ function WoWTranslate_GlossaryPrepare(text)
         end
     end
     return { done = false, tokenText = table.concat(parts), terms = terms, segs = segs }
+end
+
+-- The terms of a text as { chinese, english }, for the server's better model. It
+-- reads the whole sentence, so everyday words are left to it.
+function WoWTranslate_GlossaryWords(text)
+    local words, seen = {}, {}
+    for _, seg in ipairs(WoWTranslate_GlossarySplit(text)) do
+        if seg.kind == "term" and not seg.weak and not seen[seg.source] and not string.find(seg.source, "=", 1, true) then
+            seen[seg.source] = true
+            table.insert(words, { seg.source, seg.text })
+        end
+    end
+    return words
 end
 
 -- Punctuation that ends a clause, and how it is written in English.

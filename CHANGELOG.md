@@ -2,6 +2,12 @@
 
 New versions are released from here: see `.github/workflows/release.yml`.
 
+## 3.6
+- **A much better model for Chinese chat**, when the server has it. The addon now sends the whole sentence together with the game words it knows, and the model Hy-MT3 writes the English: 我还差两千经验就升级了 is "I just need two thousand XP to level up", not "2,000 years of experience, and I'm up". If the model is off, LibreTranslate translates as before.
+- Lines translated while the model was off are translated again once it is back.
+- The program for the server is in `server/`, with a guide.
+- The DLL did not change.
+
 ## 3.5
 - **You can write to Russian and Korean players.** About 200 everyday lines, group adverts and buying and selling lines are ready-made in both languages, and the rest goes to the server in plain English. Before, Korean "hi" came out as "fat bear".
 - **Long messages piece by piece.** The parts of a line the addon knows are translated by the addon, and only the unknown part between them goes to the server.
