@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+    branches-ignore: [main]   # the release workflow tests main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Syntax check and offline tests
+        run: sh tests/run.sh

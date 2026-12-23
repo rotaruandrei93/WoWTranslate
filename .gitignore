@@ -1,0 +1,5 @@
+out/
+*.zip
+# only dll/WoWTranslate.dll belongs here
+/*.dll
+WoWTranslate.ini
