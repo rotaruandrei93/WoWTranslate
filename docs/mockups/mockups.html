@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source of the README pictures. Render: node docs/mockups/render.js -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"WenQuanYi Zen Hei",sans-serif;background:#000;color:#eee}
+.shot{width:1000px;position:relative;overflow:hidden;background:#0b0d14}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.in{position:relative;padding:36px 40px}
+.wow{color:#ffd100}.tr{color:#3399ff}
+h1{font:800 64px/1 "Inter Display",Inter;letter-spacing:-1.5px;text-shadow:0 3px 18px #000c}
+h2{font:700 30px/1.2 "Inter Display",Inter;color:#ffd100;text-shadow:0 2px 10px #000}
+.sub{font-size:21px;color:#e6e6ea;margin-top:12px;text-shadow:0 2px 8px #000}
+.lab{font-size:14px;font-weight:700;letter-spacing:1.5px;margin-bottom:9px;color:#b9bac2;text-shadow:0 1px 4px #000}
+.lab.on{color:#ffd100}
+.chat{background:#050508d9;border:1px solid #4a4a52;border-radius:8px;padding:14px 16px;font-size:16.5px;line-height:1.62;text-shadow:1px 1px 0 #000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.g{color:#40ff40}.w{color:#ffc0c0}.s{color:#fff}.p{color:#ff80ff}.r{color:#ff7f00}.t{color:#0ff}
+.q3{color:#4a9bff}.q4{color:#b55cf0}
+.gold{border:1px solid #6b5a1f;background:#29240f;border-radius:8px}
+.note{font-size:15px;color:#a5a6ae;margin-top:14px;text-shadow:0 1px 4px #000}
+.edit{background:#050508d9;border:1px solid #997f2e;border-radius:7px;padding:9px 14px;font-size:17px;margin-top:10px}
+.caret{display:inline-block;width:2px;height:18px;background:#ffd100;vertical-align:-3px;margin-left:2px}
+table{border-collapse:collapse;width:100%;font-size:18px}
+td{padding:9px 14px;border-top:1px solid #26262b}tr:first-child td{border:0}
+td:first-child{color:#ffc65a;width:290px}td:nth-child(2){color:#777;width:34px}
+.tip{background:#080a18f2;border:1px solid #6d6f80;border-radius:7px;padding:13px 17px;font-size:17px;line-height:1.5}
+.x{color:#66d9ff}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a3a"/><stop offset=".5" stop-color="#4b2f63"/><stop offset=".8" stop-color="#b8583f"/><stop offset="1" stop-color="#e9a052"/></linearGradient>
+<symbol id="land" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice">
+<rect width="1000" height="600" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="90" cy="60" r="1.5"/><circle cx="260" cy="110" r="1"/><circle cx="410" cy="40" r="1.5"/><circle cx="600" cy="90" r="1"/><circle cx="730" cy="35" r="1.6"/><circle cx="905" cy="120" r="1.2"/></g>
+<circle cx="830" cy="205" r="40" fill="#f6e3bd" opacity=".9"/>
+<path d="M0 420 130 270 230 370 370 230 520 400 640 290 780 410 900 300 1000 390V600H0Z" fill="#33244f"/>
+<path d="M0 490 160 390 300 470 460 380 640 480 820 400 1000 480V600H0Z" fill="#211a38"/>
+<path d="M690 455V350h12v-14h9v14h10v-14h9v14h12v30h48v-52l22-34 22 34v127Z" fill="#171227"/>
+<g fill="#ffc65a"><rect x="711" y="372" width="6" height="11"/><rect x="805" y="345" width="6" height="12"/><rect x="765" y="400" width="6" height="10"/></g>
+<path d="M0 545Q250 480 520 530T1000 500V600H0Z" fill="#0c0a16"/>
+</symbol></defs></svg>
+
+<div class="shot" id="hero"><svg class="land"><use href="#land"/></svg><div class="in">
+<h1><span class="wow">WoW</span><span class="tr">Translate</span></h1>
+<div class="sub">The chat of World of Warcraft 1.12, in your language, as it arrives.</div>
+<div class="two" style="margin-top:34px">
+<div><div class="lab">WITHOUT</div><div class="chat" style="height:248px">
+<div class="w">[5. World] [Yunxi]: 19人MC，来SM、任意输出=3，拉人了</div>
+<div class="g">[Guild] [Meilin]: 今晚8点半黑翼，缺2个治疗</div>
+<div class="w">[5. World] [Haoran]: 有人打黑上吗？</div>
+<div class="r">[Raid] [Qiming]: 拉橘子了，点门</div>
+<div class="p">[Suyin] whispers: 桌子起</div>
+</div></div>
+<div><div class="lab on">WITH WOWTRANSLATE</div><div class="chat" style="height:248px;border-color:#997f2e">
+<div class="w"><span class="t">[WT]</span>[5. World] [Yunxi]: 19-man Molten Core, LF Shaman, any DPS (need 3), summoning now</div>
+<div class="g"><span class="t">[WT]</span>[Guild] [Meilin]: tonight 8:30 pm Blackwing Lair, need 2 healers</div>
+<div class="w"><span class="t">[WT]</span>[5. World] [Haoran]: anyone for UBRS?</div>
+<div class="r"><span class="t">[WT]</span>[Raid] [Qiming]: summoning the mage oranges, click the portal</div>
+<div class="p"><span class="t">[WT]</span>[Suyin] whispers: table is up</div>
+</div></div></div></div></div>
+
+<div class="shot" id="advert"><div class="in">
+<h2>It speaks raid, not just Chinese</h2>
+<div class="chat w" style="margin-top:20px;font-size:19px">[5. World] [Yunxi]: TAQ开组；许愿+2，来68+药剂齐全，报天赋；来T 奶萨 FS</div>
+<div style="margin:18px 0" class="gold"><table>
+<tr><td>TAQ开组</td><td>→</td><td>Temple of Ahn'Qiraj forming group</td></tr>
+<tr><td>许愿+2</td><td>→</td><td>SR +2 &nbsp;<span style="color:#888">soft reserve</span></td></tr>
+<tr><td>来68+药剂齐全</td><td>→</td><td>LF 68+ full consumables</td></tr>
+<tr><td>报天赋</td><td>→</td><td>whisper spec</td></tr>
+<tr><td>来T 奶萨 FS</td><td>→</td><td>LF Tank, Resto Shaman, Mage</td></tr>
+</table></div>
+<div class="chat w" style="font-size:19px"><span class="t">[WT]</span>[5. World] [Yunxi]: Temple of Ahn'Qiraj forming group; SR +2, LF 68+ full consumables, whisper spec; LF Tank, Resto Shaman, Mage</div>
+</div></div>
+
+<div class="shot" id="reply"><svg class="land"><use href="#land"/></svg><div class="in">
+<h2>Answer in English. They read Chinese.</h2>
+<div class="two" style="margin-top:22px">
+<div><div class="lab on">YOU TYPE</div><div class="chat" style="height:64px">
+<div class="p"><span class="t">[WT]</span>[Suyin] whispers: table is up</div></div>
+<div class="edit p">Tell Suyin: can you summon me please<span class="caret"></span></div></div>
+<div><div class="lab">SUYIN READS</div><div class="chat" style="height:118px">
+<div class="p">To [Ironwill]: 桌子起</div>
+<div class="p">[Ironwill] whispers: [由WoWTranslate翻译] <span style="white-space:nowrap">能拉我一下吗</span></div></div></div>
+</div><div class="note" style="color:#eee">The note in front says that the line was translated. You can change it or turn it off.</div></div></div>
+
+<div class="shot" id="prices"><div class="in">
+<h2>Price lists and names you can read</h2>
+<div class="two" style="margin-top:20px;grid-template-columns:1.55fr 1fr">
+<div><div class="lab">ENCHANTER IN TRADE</div><div class="chat w" style="height:150px">
+<div style="color:#a98686">护腕 7耐7G 5敏捷7G 9力量50G 24治疗70G</div>
+<div style="color:#777">↓</div>
+<div><span class="t">[WT]</span>[2. Trade] [Lanhua]: bracers +7 Stamina 7g +5 Agility 7g +9 Strength 50g +24 Healing Power 70g</div></div></div>
+<div><div class="lab">NAME IN A TOOLTIP</div><div class="tip" style="height:150px">
+<div style="color:#ff7d0a;font-size:20px">萱萱</div><div class="x">» Xuanxuan</div><div>Level 60 Night Elf Druid (Player)</div></div></div>
+</div></div></div>

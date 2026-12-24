@@ -1,29 +1,62 @@
 <p align="center">
-  <a href="https://github.com/rotaruandrei93/WoWTranslate/releases/latest"><img src="https://img.shields.io/github/v/release/rotaruandrei93/WoWTranslate?label=Download&style=for-the-badge&color=d4a017" alt="Download the latest version"></a>
-  <img src="https://img.shields.io/badge/WoW-1.12%20Vanilla-8b5a2b?style=for-the-badge" alt="For WoW 1.12">
+  <a href="https://github.com/rotaruandrei93/WoWTranslate/releases/latest"><img src="docs/images/hero.png" alt="WoWTranslate: the same chat window without and with the addon. Chinese raid adverts, guild chat and whispers become English." width="100%"></a>
 </p>
 
 <h1 align="center">WoWTranslate</h1>
-<h3 align="center">Read and write Chinese chat in World of Warcraft 1.12, without leaving the game.</h3>
+<h3 align="center">Join the raid. Answer the whisper. Even when it is in Chinese.</h3>
+<p align="center">A free chat translator for World of Warcraft 1.12 and Turtle WoW, made for the way players really write.</p>
 
 <p align="center">
-  <img src="docs/images/recent.png" alt="The Recent Lines page: what they wrote, what you saw" width="85%">
+  <a href="https://github.com/rotaruandrei93/WoWTranslate/releases/latest"><img src="https://img.shields.io/github/v/release/rotaruandrei93/WoWTranslate?label=Download&style=for-the-badge&color=d4a017" alt="Download the latest version"></a>
+  <img src="https://img.shields.io/badge/WoW-1.12%20Vanilla-8b5a2b?style=for-the-badge" alt="For WoW 1.12">
+  <img src="https://img.shields.io/badge/Account%20or%20key-not%20needed-3c8d5a?style=for-the-badge" alt="No account or key needed">
 </p>
-<p align="center"><sub>The pictures here are drawn from the addon's window code, not taken in the game: small details differ.</sub></p>
 
-## In 10 seconds
+<p align="center">
+  <a href="#install-in-4-steps">Install</a> &nbsp;•&nbsp; <a href="#using-it">Using it</a> &nbsp;•&nbsp; <a href="#what-is-sent-where">Privacy</a> &nbsp;•&nbsp; <a href="#troubleshooting">Help</a> &nbsp;•&nbsp; <a href="CHANGELOG.md">What's new</a>
+</p>
 
-- **Foreign chat becomes English** as it arrives: Chinese, Japanese, Korean and Russian. Item links keep working.
-- **It knows the game.** Thousands of Chinese WoW terms, item names, boss names, group adverts, enchant price lists, times and prices.
-- **You can answer.** Type English, and Chinese, Russian or Korean players read their own language (off until you turn it on).
-- **You can teach it.** Click a bad translation and write a better one.
-- **Nothing to set up.** No account, no key, no server of your own.
+## Why you will like it
 
-## Install in 3 steps
+| | |
+|---|---|
+| 💬 **Chat in English, as it arrives** | Chinese, Japanese, Korean and Russian. Spanish, German, French and others if you switch them on. Item links keep working. |
+| ⚔️ **It knows the game** | About 4,000 WoW terms and 6,000 item names are built in: raids, bosses, classes, loot rules, enchants. |
+| ⚡ **Often instant** | Adverts and common phrases are translated inside the addon, without asking a server. |
+| ✍️ **You can answer** | Type English; the others read Chinese, Russian or Korean. |
+| 🎓 **You can teach it** | Click a bad translation, write a better one, and it is used from then on. |
+| 🎨 **It fits your chat** | Replace the original line or add one below it, pick the tag and colours, choose the channels. |
+
+## Made for raid adverts
+
+Ordinary translators turn a raid advert into nonsense. WoWTranslate knows the shorthand.
+
+<p align="center">
+  <img src="docs/images/advert.png" alt="A Chinese raid advert taken apart: forming group, soft reserve, full consumables, whisper spec, roles needed" width="90%">
+</p>
+
+## Talk back
+
+Write as you always do. Your line is translated before it is sent. This is off until you turn on *Outgoing Chat*.
+
+<p align="center">
+  <img src="docs/images/reply.png" alt="You type: can you summon me please. The other player reads it in Chinese." width="90%">
+</p>
+
+## Trade and names too
+
+Enchant price lists come out as stats and gold. Player names can be translated, or shown as they are pronounced.
+
+<p align="center">
+  <img src="docs/images/prices.png" alt="An enchanter's price list in English, and a player tooltip with the name as it is pronounced" width="90%">
+</p>
+
+## Install in 4 steps
 
 1. **Download** the latest `WoWTranslate-vX.Y.Z.zip` from the **[Releases page](https://github.com/rotaruandrei93/WoWTranslate/releases/latest)**, *not* "Source code".
 2. **Close the game and unzip** it into your WoW folder, the one with `WoW.exe`. You get `WoWTranslate.dll` next to `WoW.exe` and the addon in `Interface/AddOns/WoWTranslate`.
 3. **Add the line** `WoWTranslate.dll` to `dlls.txt` in the same folder (only once) and start the game with [VanillaFixes](https://github.com/hannesmann/vanillafixes).
+4. **Choose your chats**: type `/wt show`, open *Channels* and tick Guild, Party, Raid and "World and other channels" under *Incoming*. At first only say, yell and whispers are translated.
 
 > [!TIP]
 > **Updating?** Unzip over the old version, with the game closed. Your settings and corrections stay.
@@ -35,19 +68,28 @@
 
 Type `/wt show` or right-click the minimap button. Changes apply at once.
 
+<p align="center">
+  <img src="docs/images/recent.png" alt="The Recent Lines page: what they wrote, what you saw, and a box for a better translation" width="85%">
+</p>
+
 | Page | What it is for |
 |---|---|
-| Incoming, Outgoing | Which chats are translated, and from or to which language |
-| Channels | Rules for World and other custom channels |
+| Incoming, Outgoing | Which languages are translated, and into which one |
+| Channels | Which chats are translated, with rules for World and other channels |
 | Chat Lines | Replace the original line, or add the translation below it; colours |
-| Names | Player names, guild names, nameplates (all off by default) |
+| Names | Player names, guild names, nameplates (only the names in tooltips are on at first) |
 | Recent Lines, My Words | Correct translations and add your own words |
 | Status | Is the server reachable? With a test button |
 
+<details>
+<summary><b>More pictures of the settings</b></summary>
+<br>
 <p align="center">
+  <img src="docs/images/channels.png" alt="The Channels page" width="49%">
   <img src="docs/images/look.png" alt="The Chat Lines page with its preview" width="49%">
   <img src="docs/images/outgoing.png" alt="The Outgoing page" width="49%">
 </p>
+</details>
 
 Handy commands:
 
@@ -85,11 +127,18 @@ The DLL sends text only to the address the addon gives it. It has no keys, no se
 
 - Work happens on `dev`. A push to `main`, or *Run workflow* on the Release action, tests, tags and publishes the version in `WoWTranslate.toc`; it needs a section in `CHANGELOG.md`.
 - `sh tests/run.sh` runs all tests (Lua 5.1; the game itself uses 5.0). `sh scripts/package.sh` builds the zip. `dll/build.sh` builds the DLL with MinGW-w64.
+- The README pictures are drawn by `docs/mockups/render.js`.
 - **Words**: Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), English to Russian and Korean in `WoWTranslate_OutPhrases_Langs.lua`, player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `WoWTranslate.lua`, so that saved answers are looked up again.
 - **Generated, do not edit**: `WoWTranslate_GlossaryData.lua`, `WoWTranslate_Names*.lua` and `WoWTranslate_Fixes*.lua` (`tools/sync_from_wrynnpost.py`, from the wrynnpost Discord bot), `WoWTranslate_Pinyin.data.lua` (`tools/make_pinyin.py`).
 - **For other addons**: `WoWTranslate_ResolveOrQueue`, `WoWTranslate_LookupSync`, `WoWTranslate_PrepareOutgoing`.
 
 </details>
+
+<p align="center">
+  <a href="https://github.com/rotaruandrei93/WoWTranslate/releases/latest"><b>⬇ Download WoWTranslate</b></a><br>
+  <sub>Does it help you? A ⭐ on this page helps other players find it.<br>
+  The pictures are mockups drawn from the addon's own code and output, not taken in the game: small details differ. The players in them are invented.</sub>
+</p>
 
 ## Credits and licence
 
