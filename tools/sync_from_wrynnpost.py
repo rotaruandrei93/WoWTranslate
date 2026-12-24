@@ -68,7 +68,7 @@ for m in pairs.finditer(strip_line_comments(gl)):
     k, v = unesc(m.group(1)), unesc(m.group(2))
     if k not in entries: order.append(k)
     entries[k] = v            # same as Scala's toMap: the last one wins
-with open(os.path.join(DST, "WoWTranslate_GlossaryData.lua"), "w", encoding="utf-8", newline="\n") as f:
+with open(os.path.join(DST, "Data", "WoWTranslate_GlossaryData.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write(HEADER + "WoWTranslateGlossary = {}\nlocal G = WoWTranslateGlossary\n\n")
     for k in order:
         f.write("G[%s] = %s\n" % (lua_str(k), lua_str(entries[k])))
@@ -86,7 +86,7 @@ terms = dedupe(extra + terms)
 al = disc[disc.index("private val ProtectedAliases"):]
 al = al[:al.index("// Compiled once")]
 aliases = [(unesc(a), unesc(b)) for a, b in re.findall(STR + r"\s*->\s*" + STR, strip_line_comments(al))]
-with open(os.path.join(DST, "WoWTranslate_Names.data.lua"), "w", encoding="utf-8", newline="\n") as f:
+with open(os.path.join(DST, "Data", "WoWTranslate_Names.data.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write(HEADER + "WoWTranslate_NamesData = {}\n\n-- names kept out of the translator (match = replacement)\nWoWTranslate_NamesData.terms = {\n")
     for t in terms: f.write("    %s,\n" % lua_str(t))
     f.write("}\n\n-- other-language names -> the English name\nWoWTranslate_NamesData.aliases = {\n")
@@ -112,7 +112,7 @@ def emit_list(f, name, items):
             f.write(line + "\n"); line = "   "
         line += piece
     f.write(line + "\n}\n\n")
-with open(os.path.join(DST, "WoWTranslate_Slang.data.lua"), "w", encoding="utf-8", newline="\n") as f:
+with open(os.path.join(DST, "Data", "WoWTranslate_Slang.data.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write(HEADER + "WoWTranslate_SlangData = {}\n\n")
     emit_list(f, "universal", universal)
     emit_list(f, "englishOnly", english_only)
@@ -126,7 +126,7 @@ fx = strip_line_comments(read("TranslationFixes.scala"))
 inline = fx[fx.index("private val Inline"):]
 inline = inline[:inline.index("private def readTable")]
 fixes = [(unesc(a), unesc(b)) for a, b in re.findall(STR + r"\s*->\s*" + STR, inline)]
-with open(os.path.join(DST, "WoWTranslate_Fixes.data.lua"), "w", encoding="utf-8", newline="\n") as f:
+with open(os.path.join(DST, "Data", "WoWTranslate_Fixes.data.lua"), "w", encoding="utf-8", newline="\n") as f:
     f.write(HEADER + "WoWTranslate_FixesData = {\n")
     for a, b in fixes: f.write("    { %s, %s },\n" % (lua_str(a), lua_str(b)))
     f.write("}\n")

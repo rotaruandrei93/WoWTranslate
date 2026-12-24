@@ -59,7 +59,7 @@ Enchant price lists come out as stats and gold. Player names can be translated, 
 4. **Choose your chats**: type `/wt show`, open *Channels* and tick Guild, Party, Raid and "World and other channels" under *Incoming*. At first only say, yell and whispers are translated.
 
 > [!TIP]
-> **Updating?** Unzip over the old version, with the game closed. Your settings and corrections stay.
+> **Updating?** Unzip over the old version, with the game closed. Your settings and corrections stay. If you come from 3.5.2 or older, delete the folder `Interface/AddOns/WoWTranslate` first: the files have moved into folders, and the old ones would be left over (harmless, but clutter).
 
 > [!WARNING]
 > Use only the `WoWTranslate.dll` from the same zip. The DLL of version 2 and those of other forks do not work with this addon.
@@ -126,9 +126,10 @@ The DLL sends text only to the address the addon gives it. It has no keys, no se
 <summary><b>For developers</b></summary>
 
 - Work happens on `dev`. A push to `main`, or *Run workflow* on the Release action, tests, tags and publishes the version in `WoWTranslate.toc`; it needs a section in `CHANGELOG.md`.
-- `sh tests/run.sh` runs all tests (Lua 5.1; the game itself uses 5.0). `sh scripts/package.sh` builds the zip. `dll/build.sh` builds the DLL with MinGW-w64.
+- `sh tests/run.sh` runs all tests (Lua 5.1; the game itself uses 5.0). `sh tools/package.sh` builds the zip. `dll/build.sh` builds the DLL with MinGW-w64.
 - The README pictures are drawn by `docs/mockups/render.js`.
-- **Words**: Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), English to Russian and Korean in `WoWTranslate_OutPhrases_Langs.lua`, player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `WoWTranslate.lua`, so that saved answers are looked up again.
+- **Folders**: `Core` (translation and chat), `Data` (word lists), `UI` (settings window, minimap button, tooltips), `dll` (source of the DLL), `docs`, `tests`, `tools`. The game loads the files in the order of `WoWTranslate.toc`.
+- **Words** (in `Data`): Chinese to English in `WoWTranslate_GlossaryFixes.lua`, English to Chinese in `WoWTranslate_OutPhrases.lua` (whole lines) and `WoWTranslate_OutGlossary.lua` (terms), English to Russian and Korean in `WoWTranslate_OutPhrases_Langs.lua`, player names and whole lines in `WoWTranslate_SharedDict.lua`. Numbers and times are in `Core/WoWTranslate_Numbers.lua`. When these change, raise `LISTS_VERSION` in `Core/WoWTranslate.lua`, so that saved answers are looked up again.
 - **Generated, do not edit**: `WoWTranslate_GlossaryData.lua`, `WoWTranslate_Names*.lua` and `WoWTranslate_Fixes*.lua` (`tools/sync_from_wrynnpost.py`, from the wrynnpost Discord bot), `WoWTranslate_Pinyin.data.lua` (`tools/make_pinyin.py`).
 - **For other addons**: `WoWTranslate_ResolveOrQueue`, `WoWTranslate_LookupSync`, `WoWTranslate_PrepareOutgoing`.
 
@@ -142,4 +143,4 @@ The DLL sends text only to the address the addon gives it. It has no keys, no se
 
 ## Credits and licence
 
-See [`LICENSE`](LICENSE). Contains code and data from [sanjaygbhat/wow-translate](https://github.com/sanjaygbhat/wow-translate) (MIT) and its fork [mycoursehqazsedc00-boop/WoWTranslate](https://github.com/mycoursehqazsedc00-boop/WoWTranslate). The DLL uses [MinHook](https://github.com/TsudaKageyu/minhook) (licence in `dll/minhook/`). Pronunciations come from [pypinyin](https://github.com/mozillazg/python-pinyin) (MIT, `LICENSE-pypinyin.txt`).
+See [`LICENSE`](LICENSE). Contains code and data from [sanjaygbhat/wow-translate](https://github.com/sanjaygbhat/wow-translate) (MIT) and its fork [mycoursehqazsedc00-boop/WoWTranslate](https://github.com/mycoursehqazsedc00-boop/WoWTranslate). The DLL uses [MinHook](https://github.com/TsudaKageyu/minhook) (licence in `dll/minhook/`). Pronunciations come from [pypinyin](https://github.com/mozillazg/python-pinyin) (MIT, `Data/LICENSE-pypinyin.txt`).

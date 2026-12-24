@@ -4,10 +4,10 @@ WoWTranslateDB = WoWTranslateDB or {}
 function GetLocale() return "enUS" end
 function GetItemInfo() return nil end
 local files = {
-    "WoWTranslate_GlossaryData.lua", "WoWTranslate_GlossaryExtra.lua", "WoWTranslate_Names.data.lua",
-    "WoWTranslate_Slang.data.lua", "WoWTranslate_Fixes.data.lua",
-    "WoWTranslate_ItemData.lua", "WoWTranslate_ItemNames.lua",
-    "WoWTranslate_Glossary.lua", "WoWTranslate_Names.lua",
-    "WoWTranslate_Slang.lua", "WoWTranslate_Fixes.lua",
+    "Data/WoWTranslate_GlossaryData.lua", "Data/WoWTranslate_GlossaryExtra.lua", "Data/WoWTranslate_Names.data.lua",
+    "Data/WoWTranslate_Slang.data.lua", "Data/WoWTranslate_Fixes.data.lua",
+    "Data/WoWTranslate_ItemData.lua", "Core/WoWTranslate_ItemNames.lua",
+    "Core/WoWTranslate_Glossary.lua", "Core/WoWTranslate_Names.lua",
+    "Core/WoWTranslate_Slang.lua", "Core/WoWTranslate_Fixes.lua",
 }
 for _, f in ipairs(files) do dofile(f) end

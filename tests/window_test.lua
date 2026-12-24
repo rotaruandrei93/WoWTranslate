@@ -187,7 +187,7 @@ end
 
 for line in io.lines("WoWTranslate.toc") do
     line = string.gsub(line, "%s+$", "")
-    if line ~= "" and not string.find(line, "^#") then dofile(line) end
+    if line ~= "" and not string.find(line, "^#") then dofile((string.gsub(line, "\\", "/"))) end
 end
 
 local total, failed = 0, 0

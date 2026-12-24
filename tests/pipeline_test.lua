@@ -127,7 +127,7 @@ end
 for line in io.lines("WoWTranslate.toc") do
     line = string.gsub(line, "%s+$", "")
     if line ~= "" and not string.find(line, "^#") then
-        local chunk, err = loadfile(line)
+        local chunk, err = loadfile((string.gsub(line, "\\", "/")))
         if not chunk then print("LOAD ERROR " .. err) os.exit(1) end
         chunk()
     end

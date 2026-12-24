@@ -1,8 +1,8 @@
 #!/bin/sh
 # Builds the release zip from the last commit (uncommitted changes are left out).
-#   sh scripts/package.sh [folder]     folder/WoWTranslate-v<version>.zip (default: out)
-#   sh scripts/package.sh --version    the version in WoWTranslate.toc
-#   sh scripts/package.sh --notes      that version's section of CHANGELOG.md
+#   sh tools/package.sh [folder]     folder/WoWTranslate-v<version>.zip (default: out)
+#   sh tools/package.sh --version    the version in WoWTranslate.toc
+#   sh tools/package.sh --notes      that version's section of CHANGELOG.md
 set -eu
 cd "$(dirname "$0")/.."
 version=$(sed -n 's/^## Version: *\([0-9][0-9.]*\).*/\1/p' WoWTranslate.toc)

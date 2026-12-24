@@ -1,35 +1,35 @@
 ## Interface: 11200
 ## Title: WoWTranslate
 ## Notes: Real-time translation for WoW 1.12 via andrew.home.ro (fixed server)
-## Version: 3.5.2
+## Version: 3.5.3
 ## Author: rotaruandrei93, belthazor, WoWTranslateTeam
 ## SavedVariables: WoWTranslateDB WoWTranslateCache WoWTranslateDict WoWTranslateItemNames WoWTranslateDebugLog
 
-WoWTranslate_GlossaryData.lua
-WoWTranslate_GlossaryExtra.lua
-WoWTranslate_GlossaryFixes.lua
-WoWTranslate_Names.data.lua
-WoWTranslate_Slang.data.lua
-WoWTranslate_Fixes.data.lua
-WoWTranslate_ItemData.lua
-WoWTranslate_ItemNames.lua
-WoWTranslate_Numbers.lua
-WoWTranslate_Glossary.lua
-WoWTranslate_Glossary_Langs.lua
-WoWTranslate_OutGlossary.lua
-WoWTranslate_OutPhrases_Langs.lua
-WoWTranslate_OutPhrases.lua
-WoWTranslate_Emotes.lua
-WoWTranslate_SharedDict.lua
-WoWTranslate_Pinyin.data.lua
-WoWTranslate_Pinyin.lua
-WoWTranslate_Names.lua
-WoWTranslate_Slang.lua
-WoWTranslate_Fixes.lua
-WoWTranslate_Cache.lua
-WoWTranslate_API.lua
-WoWTranslate_Kit.lua
-WoWTranslate_Config.lua
-WoWTranslate_Minimap.lua
-WoWTranslate.lua
-WoWTranslate_NameTooltip.lua
+Data\WoWTranslate_GlossaryData.lua
+Data\WoWTranslate_GlossaryExtra.lua
+Data\WoWTranslate_GlossaryFixes.lua
+Data\WoWTranslate_Names.data.lua
+Data\WoWTranslate_Slang.data.lua
+Data\WoWTranslate_Fixes.data.lua
+Data\WoWTranslate_ItemData.lua
+Core\WoWTranslate_ItemNames.lua
+Core\WoWTranslate_Numbers.lua
+Core\WoWTranslate_Glossary.lua
+Data\WoWTranslate_Glossary_Langs.lua
+Data\WoWTranslate_OutGlossary.lua
+Data\WoWTranslate_OutPhrases_Langs.lua
+Data\WoWTranslate_OutPhrases.lua
+Data\WoWTranslate_Emotes.lua
+Data\WoWTranslate_SharedDict.lua
+Data\WoWTranslate_Pinyin.data.lua
+Core\WoWTranslate_Pinyin.lua
+Core\WoWTranslate_Names.lua
+Core\WoWTranslate_Slang.lua
+Core\WoWTranslate_Fixes.lua
+Core\WoWTranslate_Cache.lua
+Core\WoWTranslate_API.lua
+UI\WoWTranslate_Kit.lua
+UI\WoWTranslate_Config.lua
+UI\WoWTranslate_Minimap.lua
+Core\WoWTranslate.lua
+UI\WoWTranslate_NameTooltip.lua

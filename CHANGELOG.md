@@ -2,6 +2,9 @@
 
 New versions are released from here: see `.github/workflows/release.yml`.
 
+## 3.5.3
+- **Tidier addon folder.** The files are now in `Core`, `Data` and `UI`; translations and settings are unchanged. When updating, delete the old `Interface/AddOns/WoWTranslate` folder first, or its old files are left over (harmless). Settings are saved elsewhere and stay.
+
 ## 3.5.2
 - **Lines with an item link no longer come out empty.** When the server gave back only the link, the addon showed "<[Unadorned Filo]>"; now the text around the link is translated on its own.
 - **Lines written in both languages** ("7 秒后下一个恐惧 (Next Fear in 7 Secs)", from boss addons) show their own English.

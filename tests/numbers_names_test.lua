@@ -1,8 +1,8 @@
 -- Chinese numbers, times and group places; names by sound.
-dofile("WoWTranslate_Numbers.lua")
-dofile("WoWTranslate_SharedDict.lua")
-dofile("WoWTranslate_Pinyin.data.lua")
-dofile("WoWTranslate_Pinyin.lua")
+dofile("Core/WoWTranslate_Numbers.lua")
+dofile("Data/WoWTranslate_SharedDict.lua")
+dofile("Data/WoWTranslate_Pinyin.data.lua")
+dofile("Core/WoWTranslate_Pinyin.lua")
 local total, failures = 0, 0
 local function eq(name, got, want)
     total = total + 1

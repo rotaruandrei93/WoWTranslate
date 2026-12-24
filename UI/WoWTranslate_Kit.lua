@@ -6,7 +6,7 @@
 WoWTranslate_Kit = {}
 local K = WoWTranslate_Kit
 
-local TEX = "Interface\\AddOns\\WoWTranslate\\Textures\\"
+local TEX = "Interface\\AddOns\\WoWTranslate\\UI\\Textures\\"
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 
 K.GOLD = { 1, 0.82, 0 }

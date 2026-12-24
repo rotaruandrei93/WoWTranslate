@@ -8,7 +8,7 @@ LUAC=${LUAC:-luac5.1}
 status=0
 
 echo "Syntax check"
-for f in *.lua; do
+for f in Core/*.lua Data/*.lua UI/*.lua; do
   $LUAC -p "$f" || status=1
   iconv -f UTF-8 -t UTF-8 "$f" >/dev/null 2>&1 || { echo "  FAIL $f is not valid UTF-8"; status=1; }
   # the game's Lua (5.0) allows a function 32 upvalues, Lua 5.1 allows 60
@@ -18,8 +18,12 @@ for f in *.lua; do
   [ -z "$over" ] || { echo "  FAIL $f: more than 32 upvalues (the game's limit): $over"; status=1; }
 done
 # every file the game is told to load exists
-for f in $(tr -d '\r' < WoWTranslate.toc | grep -v '^#'); do
+for f in $(tr -d '\r' < WoWTranslate.toc | tr '\\' / | grep -v '^#'); do
   [ -f "$f" ] || { echo "  FAIL WoWTranslate.toc lists $f, which is missing"; status=1; }
+done
+# and the game is told about every file
+for f in Core/*.lua Data/*.lua UI/*.lua; do
+  tr -d '\r' < WoWTranslate.toc | tr '\\' / | grep -qxF "$f" || { echo "  FAIL $f is not in WoWTranslate.toc"; status=1; }
 done
 [ $status -eq 0 ] && echo "  ok   all files"
 
