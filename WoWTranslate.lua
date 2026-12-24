@@ -427,6 +427,7 @@ local ENCHANT_STATS = {
     { "奥伤", "Arcane Damage" },
     { "自然伤", "Nature Damage" },
     { "护甲", "Armor" },
+    { "防等", "Defense" },
     { "法力", "Mana" },
     { "生命", "Health" },
 }
@@ -444,6 +445,10 @@ local function ReplaceEnchantStats(text)
         if tonumber(n) >= 12 then return "+" .. n .. " Healing Power " end
         return n .. "治疗"      -- Lua 5.0 deletes the match when nil is returned
     end)
+    -- "6敏,8治疗": in a list of enchants it is healing power, not 8 healers
+    for _, stat in ipairs({ "力", "敏", "智", "耐" }) do
+        text = string.gsub(text, "(%d" .. stat .. ",)8治疗", "%1+8 Healing Power ")
+    end
     -- only with a price behind it: "100血" can also be "at 100% health"
     text = string.gsub(text, "(%d+)血(%d+[Gg])", "+%1 Health %2")
     text = string.gsub(text, "(%d%d+)法(%d+[Gg])", "+%1 Mana %2")
@@ -467,6 +472,7 @@ local function PreprocessIncoming(text)
     end
     text = WoWTranslate_ChineseNumbers(text)
     text = ReplaceEnchantStats(text)
+    text = string.gsub(text, "(%d+)铜([%s,%.]*)$", "%1c%2")
     -- 密 alone, or in front of a player name, is "whisper"
     if string.find(text, "^\229\175\134[%. !?]*$") then return "whisper" end
     local _, _, pname = string.find(text, "^\229\175\134%s*(%a[%a%d]+)$")
@@ -2880,7 +2886,7 @@ local function ResolveIncomingSyncInternal(rawText, saveGlossaryQuiet, overrideT
     }
 
     if lang == "zh" and targetLang == "en" then
-        local exact = WoWTranslate_CheckGlossaryExact(plainText)
+        local exact = WoWTranslate_CheckGlossaryExact(plainText) or WoWTranslate_EnglishInBrackets(plainText)
         if exact then return glossaryAnswer(exact) end
         plainText = PreprocessIncoming(plainText)
         if IsFullyTranslatedForTarget(plainText, "en") then return glossaryAnswer(plainText) end
@@ -2893,6 +2899,7 @@ local function ResolveIncomingSyncInternal(rawText, saveGlossaryQuiet, overrideT
         if ctx.head or ctx.tail then prep = WoWTranslate_GlossaryPrepare(middle) end
         ctx.textToTranslate = prep and prep.tokenText or middle
         ctx.glossary = prep
+        ctx.asked = middle
     elseif lang == "en" and targetLang == "zh" then
         local exact = WoWTranslate_CheckOutGlossaryExact(plainText)
         if exact then return glossaryAnswer(exact) end
@@ -2924,7 +2931,7 @@ end
 -- A glossary token got lost in translation: translate the pieces between the
 -- terms one by one instead (the terms themselves are never sent).
 local function TranslatePieces(ctx, priority, scopeId, finish)
-    local segs = ctx.glossary.segs
+    local segs = WoWTranslate_GlossaryPieces(ctx.glossary, ctx.asked)
     local out = {}
     local waitingFor, issued, failed = 0, false, nil
     local function check()
@@ -2998,6 +3005,10 @@ local function TranslateContext(ctx, callback, priority, scopeId)
                 return
             end
             translation = resolved
+        elseif ctx.asked and WoWTranslate_GlossaryDropped(translation, nil, ctx.asked) then
+            DebugLog("Only the links came back - translating around them")
+            TranslatePieces(ctx, priority, scopeId, finish)
+            return
         elseif ctx.langTerms then
             translation = WoWTranslate_RestoreGlossaryPlaceholders(translation, ctx.langTerms, ctx.langDirect)
         end
@@ -4627,10 +4638,10 @@ InitializeSettings = function()
 
     -- The cache of 2.3 stored finished lines, now links are kept as placeholders.
     -- Everything without a link is still good.
-    -- Version 12: chat lines in Chinese are looked up again, because the word
+    -- Version 13: chat lines in Chinese are looked up again, because the word
     -- lists were corrected; so are names that are now in the shared dictionary.
     -- Raise the number whenever the lists change much.
-    local LISTS_VERSION = 12
+    local LISTS_VERSION = 13
     local saved = tonumber(db.cacheVersion) or 0
     if saved >= 3 and saved < LISTS_VERSION and (db.incomingToLang or "en") == "en" then
         local old = {}

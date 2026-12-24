@@ -434,6 +434,8 @@ function WoWTranslate_GlossaryTidy(s)
     s = string.gsub(s, "%s+", " ")
     s = string.gsub(s, "%s+([%?!%.,;:])", "%1")
     s = string.gsub(s, "([%?!%.]),", "%1")
+    s = string.gsub(s, "%?%?", "?")
+    s = string.gsub(s, "(%a) %)", "%1)")
     s = string.gsub(s, "(%a)([,;])([%w%+])", "%1%2 %3")
     s = string.gsub(s, "(%a)%(need ", "%1 (need ")
     s = string.gsub(s, "%)(%w)", ") %1")
@@ -442,6 +444,8 @@ function WoWTranslate_GlossaryTidy(s)
 end
 
 local TOKEN = "[hH][tT][tT][pP][sS]?%s*:%s*/%s*/?%s*[gG][lL]%s*%.%s*[wW][tT]%s*/%s*(%d+)"
+
+local LINK = "[hH][tT][tT][pP]://ph%.wt/%d+"
 
 -- Puts the English terms back in place of the tokens. Returns nil if any token
 -- got lost or mangled by the translator.
@@ -644,11 +648,48 @@ function WoWTranslate_GlossaryDropAt(translation, asked)
     return (string.gsub(translation, "(%s)at%s+(http://gl)", "%1%2"))
 end
 
+-- The pieces to translate one by one: glossary terms and links are kept, the
+-- text between them is sent.
+function WoWTranslate_GlossaryPieces(prep, asked)
+    local pieces = {}
+    for _, seg in ipairs(prep and prep.segs or { { kind = "raw", text = asked } }) do
+        local rest = seg.text
+        while seg.kind == "raw" do
+            local s, e = string.find(rest, LINK)
+            if not s then break end
+            if s > 1 then table.insert(pieces, { kind = "raw", text = string.sub(rest, 1, s - 1) }) end
+            table.insert(pieces, { kind = "term", text = string.sub(rest, s, e) })
+            rest = string.sub(rest, e + 1)
+        end
+        if rest ~= "" then table.insert(pieces, { kind = seg.kind, text = rest }) end
+    end
+    return pieces
+end
+
+-- Some addons write both languages: "7 秒后下一个恐惧 (Next Fear in 7 Secs )".
+-- Their own English is better than any translation. Not for an advert with a
+-- short remark in brackets, and not when a link would get lost.
+function WoWTranslate_EnglishInBrackets(text)
+    local _, _, outside, inside = string.find(text, "^([^%(]+)%(%s*([\32-\126]-)%s*%)%s*$")
+    if not outside or not hasRealText(outside) or string.find(outside, LINK) then return nil end
+    local words, chinese = 0, 0
+    for _ in string.gfind(inside, "%a+") do words = words + 1 end
+    for _ in string.gfind(outside, "[\228-\233][\128-\191][\128-\191]") do chinese = chinese + 1 end
+    if words < 3 or words * 3 < chinese then return nil end
+    return inside
+end
+
 -- True when the server gave back the tokens and nothing else for a text that
 -- says more ("别抢矿" came back as "< http://gl.wt/1 >").
-function WoWTranslate_GlossaryDropped(translation, prep)
+-- prep is nil when the text had no glossary terms, only links.
+function WoWTranslate_GlossaryDropped(translation, prep, asked)
     local rest = string.gsub(translation, TOKEN, "")
+    rest = string.gsub(rest, LINK, "")
     if string.find(rest, "[%w\128-\255]") then return false end
+    if not prep then
+        rest = string.gsub(asked, LINK, "")
+        return hasRealText(rest) and charLen(withoutNoise(rest)) >= 2
+    end
     for _, seg in ipairs(prep.segs) do
         if seg.kind == "raw" and hasRealText(seg.text) and charLen(withoutNoise(seg.text)) >= 2 then return true end
     end

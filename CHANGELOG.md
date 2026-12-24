@@ -2,6 +2,13 @@
 
 New versions are released from here: see `.github/workflows/release.yml`.
 
+## 3.5.2
+- **Lines with an item link no longer come out empty.** When the server gave back only the link, the addon showed "<[Unadorned Filo]>"; now the text around the link is translated on its own.
+- **Lines written in both languages** ("7 秒后下一个恐惧 (Next Fear in 7 Secs)", from boss addons) show their own English.
+- **Adverts**: guild adverts of daytime raids, 许克印 is "SR Mark of C'Thun", 药剂齐全 is "full consumables", 来SM is "LF Shaman", 打黑上 is "for UBRS", 许愿+4 is a short "SR +4".
+- **Messages**: experience gained and the lines of trade addons.
+- Over 60 more player names corrected.
+
 ## 3.5.1
 - **Over 100 player names corrected** ("Suneo Who Beats Up Gian", not "Fat Tiger's little man"). Names decorated with 丿, 乄 or 乂 are recognized, and more answers that are sentences instead of names are replaced by the pronunciation.
 - **Quest messages**: "Quest accepted: Metzen the Reindeer", "Quest progress: Gingerbread Cookie: 4/5", and the Winter Veil quests by their real names.

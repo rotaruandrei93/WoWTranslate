@@ -216,6 +216,55 @@ for cn, en in pairs({
     ["萨满增强"] = "Enhancement Shaman", ["在哪里弄"] = "where do I get it?", ["死了还能玩吗"] = "can you still play after you die?", ["不要吵架"] = "stop arguing", ["排队要多久"] = "how long is the queue?", ["有人打战场吗"] = "anyone for battlegrounds?",
 }) do fixes[cn] = en end
 
+-- from the saved file of December 24
+for cn, en in pairs({
+    -- raid adverts
+    ["许愿+2"] = "SR +2", ["许愿+3"] = "SR +3", ["许愿+4"] = "SR +4", ["2分加许愿"] = "SR +2", ["加许愿"] = "with SR",
+    ["许克印"] = "SR Mark of C'Thun", ["克印"] = "Mark of C'Thun", ["许尾王"] = "SR last boss loot", ["许龙头"] = "SR dragon head",
+    ["药剂齐全"] = "full consumables", ["药水齐全"] = "full consumables", ["带装等许愿密"] = "whisper your ilvl and SR", ["来得带装等许愿密"] = "whisper your ilvl and SR",
+    ["带装等许愿"] = "whisper your ilvl and SR", ["带装等许愿M"] = "whisper your ilvl and SR", ["带装等许愿MMM"] = "whisper your ilvl and SR", ["各职业"] = "all classes",
+    ["KLZ下层"] = "Lower Karazhan Halls", ["拉人了"] = "summoning now", ["来任意输出"] = "LF any DPS", ["任意输出"] = "any DPS",
+    ["橙链"] = "Bindings", ["眼睛都没人"] = "nobody needs the Eye", ["橙链，眼睛都没人"] = "nobody needs the Bindings or the Eye", ["橙链眼睛都没人"] = "nobody needs the Bindings or the Eye",
+    ["水晶剑满"] = "crystal sword SR full", ["无小怪CD"] = "no-trash lockout", ["收个"] = "WTB a", ["卡下无小怪CD"] = "Lower Karazhan Halls no-trash lockout",
+    ["最好能长期合作"] = "long-term preferred", ["长期合作"] = "long-term",
+    ["打黑上吗"] = "for UBRS?", ["有人打黑上吗"] = "anyone for UBRS?", ["有打黑上的吗"] = "anyone for UBRS?", ["有人来不"] = "anyone coming?",
+    ["没有BWL吗"] = "no BWL?", ["还有黑翼的团队吗"] = "is there still a BWL raid?",
+    ["来霜鬃空心任务吧"] = "let's do Frostmane Hollow quests", ["霜鬃空心"] = "Frostmane Hollow", ["来霜××洞穴任务跑吧"] = "let's do a Frostmane Hollow quest run",
+    ["可以灭3次，超过1小时就行"] = "3 wipes are allowed, as long as it lasts over 1 hour",
+    -- guild adverts
+    ["白天党快来加入"] = "daytime players, come join", ["白天党快来加入《白日梦》"] = "daytime players, come join <Daydream>", ["白天党"] = "daytime players", ["《白日梦》"] = "<Daydream>", ["驻地藏宝"] = "based in Booty Bay",
+    ["周1周2白天团"] = "daytime raids Monday and Tuesday", ["白天团"] = "daytime raid", ["欢迎新老玩家"] = "new and old players welcome",
+    ["来稳定强力各职业"] = "LF reliable strong players of all classes", ["补各强力稳定职业"] = "LF reliable strong players of all classes",
+    ["补稳定暴力输出职业"] = "LF reliable strong DPS",
+    -- crafting
+    ["代工所有腰带扣"] = "crafting all belt buckles", ["所有腰带扣"] = "all belt buckles", ["腰带扣"] = "belt buckle",
+    ["夜幕"] = "Nightfall", ["奥金斧"] = "Arcanite Reaper", ["歼灭者"] = "Annihilator", ["大地坚守壁垒"] = "Bulwark of Enduring Earth",
+    -- messages of the game and of trade addons
+    ["获得经验值："] = "Experience gained: ", ["交易结果: 交易完成"] = "Trade result: completed", ["交易结果: 交易取消"] = "Trade result: cancelled", ["对方:"] = "They gave: ",
+    ["我方:"] = "I gave: ", ["的交易:"] = ":",
+    -- people
+    ["雪球刷了"] = "Snowball is up", ["速来"] = "come quickly", ["雪球还有好久"] = "still a long time until Snowball",
+    ["我已释放圣盾术，大明江山永固"] = "I cast Divine Shield, long live the Ming Empire", ["想换几件装备"] = "I want to replace a few pieces of gear",
+    ["早点休息，养好精神再玩"] = "get some rest early and play again when you're fresh", ["还是一定要去下新的啊"] = "do I really have to download the new one?",
+    ["老的客户端还能用的吧"] = "the old client still works, right?", ["不行你在综合里找找"] = "if not, try asking in General", ["桌子起"] = "table is up",
+    ["有时间带我去神庙，打点装备用用吗"] = "do you have time to take me to Sunken Temple to get some gear?",
+    ["你真厉害，对了，休息之前可以给点G，我学学技能吗"] = "you're amazing. By the way, could you give me some gold before you log off, so I can train my skills?",
+    ["领完 学习后 没了"] = "gone after I claimed and learned it?", ["使用完就没了"] = "it's gone after using it", ["怎么坐骑里找不到"] = "why can't I find it in the mounts?",
+    ["箱子里开出的坐骑学习了没找到啊，咋回事"] = "I learned the mount from the box but can't find it, what's going on?", ["箱子开出来的"] = "from the box",
+    ["感觉有点牛逼"] = "looks pretty awesome", ["啥情况"] = "what's going on?", ["咋回事"] = "what's going on?",
+    ["天地本宽，而鄙者自隘"] = "the world is wide, only small minds make it narrow",
+}) do fixes[cn] = en end
+for cn, en in pairs({ ["铁炉堡"] = "Ironforge", ["暴风城"] = "Stormwind", ["奥格瑞玛"] = "Orgrimmar", ["藏宝海湾"] = "Booty Bay" }) do
+    fixes["在 " .. cn .. " 与"] = "in " .. en .. ", trade with"
+end
+for cn, en in pairs({
+    ["法师"] = "Mage", ["牧师"] = "Priest", ["猎人"] = "Hunter", ["战士"] = "Warrior", ["盗贼"] = "Rogue", ["萨满"] = "Shaman", ["术士"] = "Warlock",
+    ["德鲁伊"] = "Druid", ["骑士"] = "Paladin", ["圣骑士"] = "Paladin", ["坦克"] = "Tank", ["治疗"] = "Healer",
+}) do
+    fixes["来" .. cn .. "、"] = "LF " .. en .. ", "
+end
+fixes["来SM"], fixes["来LR"], fixes["来MS"], fixes["来FS"] = "LF Shaman", "LF Hunter", "LF Priest", "LF Mage"
+
 -- "<quest>完成。": only behind a quest name, 完成 is an ordinary word elsewhere
 for _, quest in ipairs({ "冬天爷爷来了！", "被偷走的冬幕节礼物", "冬幕节的礼物", "驯鹿梅森", "冬幕节" }) do
     fixes[quest .. "完成。"] = "Quest completed: " .. (fixes[quest] or "The Feast of Winter Veil")

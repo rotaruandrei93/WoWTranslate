@@ -654,6 +654,37 @@ known(" 盾牌 7耐 6G 2格挡 8G", "shield +7 Stamina 6g +2% block 8g")
 known(" 披风 3敏捷 8G 10暗炕 15G 15火炕55G", "cloak +3 Agility 8g +10 Shadow Resist 15g +15 Fire Resist 55g")
 known(" 手套 +1急速 15G +7力量40", "gloves, +1% haste 15g +7 Strength 40")
 known("单许黑龙开组，来的报天赋 许愿M,包不过4；包满 来奶=2", "max 1 SR Onyxia forming group, whisper your spec to join, whisper your SR, max 4 SR on the bag; bag SR full, LF Healer (need 2)")
+known("19人MC，来SM、任意输出=3，拉人了", "19-man Molten Core, LF Shaman, any DPS (need 3), summoning now")
+known("19人MC，来法师、LR\\MS\\SM=4", "19-man Molten Core, LF Mage, Hunter\\Priest\\Shaman (need 4)")
+known("KLZ下层2分加许愿开组，来得带装等许愿密", "Lower Karazhan Halls SR +2 forming group, whisper your ilvl and SR")
+known("白天党快来加入《白日梦》，驻地藏宝，周1周2白天团，欢迎新老玩家。来稳定强力各职业。", "daytime players, come join <Daydream>, based in Booty Bay, daytime raids Monday and Tuesday, new and old players welcome. LF reliable strong players of all classes.")
+known("护腕 15防等20G", "bracers +15 Defense 20g")
+known("代工所有腰带扣(10力,10智,6敏,8治疗,5防等,10火炕),夜幕", "crafting all belt buckles(+10 Strength, +10 Intellect, +6 Agility, +8 Healing Power, +5 Defense, +10 Fire Resist), Nightfall")
+known("有人打黑上吗？", "anyone for UBRS?")
+known("获得经验值：683。", "Experience gained: 683.")
+known("20261224-080758 在 铁炉堡 与 Ironshield 的交易: ", "20261224-080758 in Ironforge, trade with Ironshield:")
+known("7 秒后下一个恐惧 (Next Fear in 7 Secs )", "Next Fear in 7 Secs")
+check("bracket rule: a remark is not the whole line", WoWTranslate_EnglishInBrackets("安其拉开组来坦克治疗和输出人满就开 (need tank too)"), nil)
+check("bracket rule: one word", WoWTranslate_EnglishInBrackets("加入 (join)"), nil)
+do -- the server gives back the link and nothing else
+    local link = "|cffa335ee|Hitem:58315:0:0:0|h[Unadorned Filo]|h|r"
+    local keep, got = responder, nil
+    responder = function(t)
+        if string.find(t, "ph.wt", 1, true) then return "<http://ph.wt/1 >" end
+        return "The cat ate it"
+    end
+    WoWTranslate_API.ResetBackoff()
+    WoWTranslate_ResolveOrQueue(link .. "小猫把它吃掉了", function(t) got = t end, "HIGH")
+    tick(3)
+    check("only the link came back", got, link .. " The cat ate it")
+    got = nil
+    WoWTranslate_ResolveOrQueue("昨天戒指" .. link .. "小猫把它吃掉了", function(t) got = t end, "HIGH")
+    tick(3)
+    check("only the link came back, with a term", got ~= nil and string.find(got, "ring", 1, true) and string.find(got, link, 1, true)
+        and string.find(got, "The cat ate it", 1, true) and true, true)
+    responder = keep
+end
+check("name of December 24", (WoWTranslate_CacheGet("\1wt_name:兽之魂丶沉岳")), "Beast Soul Chenyue")
 check("ordinary 完成 is not a quest message", (WoWTranslate_LookupSync("我还没完成。", "en")), nil)
 check("name: decoration 乂", (WoWTranslate_CacheGet("\1wt_name:血色乂疯贼")), "Bloody Mad Rogue")
 check("name: decoration 丿 乄", (WoWTranslate_CacheGet("\1wt_name:丿聖乄閗丨")), "Holy Fight")
